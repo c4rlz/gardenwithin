@@ -19,7 +19,8 @@ export const SEASONS = [
 
 export type SeasonName = (typeof SEASONS)[number]['name'];
 
-export const SEASON_NAMES: SeasonName[] = SEASONS.map((s) => s.name);
+/** Keep in step with the Season select in .pages.yml. */
+export const SEASON_NAMES = SEASONS.map((s) => s.name) as [SeasonName, ...SeasonName[]];
 
 /** Capricorn spans New Year, so each year has two pieces of it: Jan 1–19 and Dec 22–31. */
 export type Part = 'jan' | 'dec';

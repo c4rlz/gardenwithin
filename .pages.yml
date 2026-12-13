@@ -1,4 +1,4 @@
-# Pages CMS (https://app.pagescms.org): the editor for Field Notes and the questions to sit with.
+# Pages CMS (https://app.pagescms.org): the editor for Field Notes, the questions to sit with and the season lines.
 # Saving in Pages CMS commits to this repo; Cloudflare rebuilds the site.
 
 media:
@@ -98,3 +98,29 @@ content:
         default: Any
         options:
           values: ["Any", "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
+
+  # The handwritten lines under each season's name on /blog, one per season per year.
+  - name: season-lines
+    label: Season lines
+    type: file
+    path: src/content/season-lines.json
+    format: json
+    list: true
+    fields:
+      - name: year
+        label: Year
+        description: The year the season's notes were written in.
+        type: number
+        required: true
+      # Seasons: keep in step with SEASON_NAMES in src/lib/seasons.ts.
+      - name: season
+        label: Season
+        type: select
+        required: true
+        options:
+          values: ["Capricorn", "Aquarius", "Pisces", "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius"]
+      - name: line
+        label: Line
+        description: "A few words in your own hand, shown under the season's name. Short is best: about 60 characters fits on two lines."
+        type: string
+        required: true

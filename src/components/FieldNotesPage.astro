@@ -8,8 +8,12 @@ import { site } from '../content/site';
 import { getPosts } from '../lib/posts';
 import { bucketsInUse } from '../lib/buckets';
 import { gardenBegan, restingLine, scrapbookYear, seasonStrip } from '../lib/seasons';
+import { seasonLine, seasonLinesSchema } from '../lib/season-lines';
+import rawSeasonLines from '../content/season-lines.json';
 
 const posts = await getPosts();
+// The handwritten line under each season, edited in Pages CMS.
+const lines = seasonLinesSchema.parse(rawSeasonLines);
 // Filter pills for the buckets that have posts; none until posts are tagged in Pages CMS.
 const buckets = bucketsInUse(posts);
 // "Now" is the build's day (UTC), so the current season can lag until the next push to main.
@@ -39,7 +43,7 @@ const copy = site.fieldNotes;
                   {restingLine(block.seasons)} — {copy.resting}
                 </p>
               ) : (
-                <SeasonSection block={block} year={year === newest ? undefined : year} />
+                <SeasonSection block={block} year={year === newest ? undefined : year} line={seasonLine(lines, year, block.season)} />
               ),
             ),
           )}

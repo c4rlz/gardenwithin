@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { findLinkProblems, findPostProblems } from '../scripts/lib/checks.mjs';
+import { findLinkProblems, findPostProblems, findSeasonLineProblems } from '../scripts/lib/checks.mjs';
 
 const post = (frontmatter: string, body = 'Some writing.') => `---\n${frontmatter}\n---\n\n${body}\n`;
 const photos = (...names: string[]) => (name: string) => names.includes(name);
@@ -41,6 +41,35 @@ describe('findPostProblems (runs before the build)', () => {
 
   test('lets a draft have no writing yet', () => {
     expect(findPostProblems([{ file: 'soon.md', text: post('title: "Soon"\ndraft: true', '') }], photos())).toEqual([]);
+  });
+});
+
+describe('findSeasonLineProblems (runs before the build)', () => {
+  test('no lines, or one per season per year, is fine', () => {
+    expect(findSeasonLineProblems([])).toEqual([]);
+    expect(
+      findSeasonLineProblems([
+        { year: 2026, season: 'Libra', line: 'release' },
+        { year: 2026, season: 'Virgo', line: 'tending' },
+        { year: 2025, season: 'Libra', line: 'a different Libra' },
+      ]),
+    ).toEqual([]);
+  });
+
+  test('names a year and season with two lines, once', () => {
+    const lines = [
+      { year: 2026, season: 'Libra', line: 'release' },
+      { year: 2026, season: 'Libra', line: 'balance' },
+      { year: 2026, season: 'Libra', line: 'again' },
+    ];
+    expect(findSeasonLineProblems(lines)).toEqual(['Season lines: Libra 2026 has more than one line; keep one']);
+  });
+
+  test('a line of 80 characters is fine; 81 is too long', () => {
+    expect(findSeasonLineProblems([{ year: 2026, season: 'Libra', line: ` ${'a'.repeat(79)}🌿 ` }])).toEqual([]);
+    expect(findSeasonLineProblems([{ year: 2026, season: 'Libra', line: 'a'.repeat(81) }])).toEqual([
+      'Season lines: the Libra 2026 line is 81 characters; keep it to 80',
+    ]);
   });
 });
 

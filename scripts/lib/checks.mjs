@@ -1,4 +1,4 @@
-// Checks that stop a broken Field Note from going live. Each returns problems in plain words;
+// Checks that stop a broken Field Note or season line from going live. Each returns problems in plain words;
 // scripts/check-posts.mjs and scripts/check-links.mjs print them and fail the build.
 
 import { REF_PREFIX, photoRefs } from './photos.mjs';
@@ -22,6 +22,27 @@ export function findPostProblems(posts, photoExists) {
     if (!draft && body.trim() === '') problems.push(`${file} is published but has no writing in it`);
   }
   return problems;
+}
+
+/** The longest a season line can be, in characters (an emoji counts as one). */
+export const SEASON_LINE_MAX = 80;
+
+/**
+ * Before the build: src/content/season-lines.json has one line per season per year, none too long.
+ * `entries` is the parsed file; wrong types and unknown seasons are left to the schema in
+ * src/lib/season-lines.ts.
+ */
+export function findSeasonLineProblems(entries) {
+  const problems = [];
+  const seen = new Set();
+  for (const { year, season, line } of entries) {
+    const key = `${season} ${year}`;
+    if (seen.has(key)) problems.push(`Season lines: ${key} has more than one line; keep one`);
+    seen.add(key);
+    const length = typeof line === 'string' ? [...line.trim()].length : 0;
+    if (length > SEASON_LINE_MAX) problems.push(`Season lines: the ${key} line is ${length} characters; keep it to ${SEASON_LINE_MAX}`);
+  }
+  return [...new Set(problems)];
 }
 
 /**

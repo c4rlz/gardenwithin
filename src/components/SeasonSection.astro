@@ -9,9 +9,11 @@ interface Props {
   block: Extract<Block<Post>, { kind: 'season' | 'now-empty' }>;
   /** Set for years before the newest, so their ids don't clash: "libra-2025". */
   year?: number;
+  /** The handwritten line for this season, from src/content/season-lines.json. */
+  line?: string;
 }
 
-const { block, year } = Astro.props;
+const { block, year, line } = Astro.props;
 const id = seasonId(block.season, block.part, year);
 const copy = site.fieldNotes;
 ---
@@ -21,7 +23,7 @@ const copy = site.fieldNotes;
     <h2 id={`${id}-title`}>{block.season} season</h2>
     <p class="range">{seasonRange(block.season, block.part)}</p>
     {block.kind === 'season' && <p class="count">{notesCount(block.posts.length)}</p>}
-    {/* Room for a handwritten line about the season, under the count. */}
+    {line && <p class="line">{line}</p>}
   </header>
   {
     block.kind === 'season' ? (
@@ -59,6 +61,7 @@ const copy = site.fieldNotes;
   .label p { margin: 0; }
   .range { font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); }
   .count { color: var(--muted); font-style: italic; }
+  .label .line { margin-top: 0.75rem; font-family: var(--font-script); font-size: 1.7rem; line-height: 1.25; color: var(--link); }
   .polaroids {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
