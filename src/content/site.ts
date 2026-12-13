@@ -65,6 +65,18 @@ export const site = {
     empty: 'nothing pressed here yet…',
     follow: 'Follow on Instagram',
     began: 'this is where the garden began',
+    // The search field under the intro (src/components/FieldNotesSearch.astro).
+    search: {
+      label: 'Search the field notes',
+      placeholder: 'Search the garden…',
+      clear: 'Clear search',
+      everyYear: 'Searching every year',
+      none: 'nothing growing under that name…',
+      tryAnother: 'Try another word, or one of these:',
+      suggestions: ['moon', 'grief', 'rejection', 'Libra'],
+      // Shown in `npm run dev`, where there's no search index yet.
+      devNote: 'Search works on the built site.',
+    },
   },
 
   tools: {

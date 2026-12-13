@@ -4,6 +4,7 @@ import Ornament from './Ornament.astro';
 import BucketFilter from './BucketFilter.astro';
 import SeasonSection from './SeasonSection.astro';
 import SeasonStrip from './SeasonStrip.astro';
+import FieldNotesSearch from './FieldNotesSearch.astro';
 import { site } from '../content/site';
 import { getPosts } from '../lib/posts';
 import { bucketsInUse } from '../lib/buckets';
@@ -31,28 +32,32 @@ const copy = site.fieldNotes;
       <h1>Field Notes</h1>
       {site.home.notes.body.map((p) => <p>{p}</p>)}
     </header>
-    <BucketFilter buckets={buckets} />
-    {
-      posts.length > 0 && (
-        <>
-          <SeasonStrip seasons={seasonStrip(posts, newest, today)} />
-          {years.map((year) =>
-            scrapbookYear(posts, year, today).map((block) =>
-              block.kind === 'resting' ? (
-                <p class="resting">
-                  {restingLine(block.seasons)} — {copy.resting}
-                </p>
-              ) : (
-                <SeasonSection block={block} year={year === newest ? undefined : year} line={seasonLine(lines, year, block.season)} />
+    {posts.length > 0 && <FieldNotesSearch />}
+    <!-- Hidden by FieldNotesSearch while there's a search. -->
+    <div class="scrapbook">
+      <BucketFilter buckets={buckets} />
+      {
+        posts.length > 0 && (
+          <>
+            <SeasonStrip seasons={seasonStrip(posts, newest, today)} />
+            {years.map((year) =>
+              scrapbookYear(posts, year, today).map((block) =>
+                block.kind === 'resting' ? (
+                  <p class="resting">
+                    {restingLine(block.seasons)} — {copy.resting}
+                  </p>
+                ) : (
+                  <SeasonSection block={block} year={year === newest ? undefined : year} line={seasonLine(lines, year, block.season)} />
+                ),
               ),
-            ),
-          )}
-          <p class="began">
-            {copy.began} · {gardenBegan(posts)}
-          </p>
-        </>
-      )
-    }
+            )}
+            <p class="began">
+              {copy.began} · {gardenBegan(posts)}
+            </p>
+          </>
+        )
+      }
+    </div>
   </div>
 </Base>
 

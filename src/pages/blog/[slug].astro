@@ -6,6 +6,8 @@ import Base from '../../layouts/Base.astro';
 import MoonPhases from '../../components/MoonPhases.astro';
 import Sprig from '../../components/Sprig.astro';
 import { cardImage, coverTransitionName, formatDate, getPosts } from '../../lib/posts';
+import { searchTags } from '../../lib/search';
+import { seasonOf } from '../../lib/seasons';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -28,12 +30,23 @@ const placeholder = `image-set(url("${cardUrl('400w')}") 1x, url("${cardUrl('600
 
 // The canonical address, so a shared question never carries a query string or a .html variant.
 const postUrl = new URL(`/blog/${post.id}`, Astro.site).href;
+
+// The round photo beside this post in Field Notes search results.
+const searchCover = await getImage({ src: cover, width: 160, height: 160, fit: 'cover', quality: 62 });
 ---
 
 <Base title={title} description={description} image={ogImage.src} published={date}>
-  <article>
+  <!-- Field Notes search indexes only this article (see FieldNotesSearch.astro); the result's season,
+       photo and date are read from these attributes and the <time>. -->
+  <article
+    data-pagefind-body
+    data-pagefind-meta="season[data-season], image[data-search-image]"
+    data-pagefind-sort={`date:${date.toISOString()}`}
+    data-season={`${seasonOf(date)} season`}
+    data-search-image={searchCover.src}
+  >
     <header class="prose head">
-      <p class="eyebrow">{bucket && <a class="bucket" href={bucketUrl(bucket)}>{bucket}</a>}<time datetime={date.toISOString()}>{formatDate(date)}</time></p>
+      <p class="eyebrow" data-pagefind-ignore>{bucket && <a class="bucket" href={bucketUrl(bucket)}>{bucket}</a>}<time datetime={date.toISOString()} data-pagefind-meta="date">{formatDate(date)}</time></p>
       <h1>{title}</h1>
       <MoonPhases class="head-moons" />
     </header>
@@ -47,14 +60,14 @@ const postUrl = new URL(`/blog/${post.id}`, Astro.site).href;
     </div>
     <div class="prose body">
       <Content />
-      <p class="signoff">love, carly</p>
+      <p class="signoff" data-pagefind-ignore>love, carly</p>
       {
         question && (
           <aside class="question rounded" aria-labelledby="question-label">
             <Sprig class="question-sprig" />
             <p class="eyebrow" id="question-label">A question to sit with</p>
             <p class="question-text">{question}</p>
-            <div class="share">
+            <div class="share" data-pagefind-ignore>
               <button type="button" class="button share-button" data-text={question} data-url={postUrl}>Share this question</button>
               <span class="share-status" role="status"></span>
             </div>
@@ -62,6 +75,8 @@ const postUrl = new URL(`/blog/${post.id}`, Astro.site).href;
         )
       }
     </div>
+    <!-- Not shown: lets a search for "Libra" or a bucket find the post. -->
+    <p class="visually-hidden" aria-hidden="true">{searchTags(date, bucket)}</p>
   </article>
 
   <nav class="prose pager" aria-label="More Field Notes">
