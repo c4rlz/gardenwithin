@@ -131,3 +131,29 @@ export function gardenBegan<T extends Dated>(posts: T[]) {
   const first = new Date(Math.min(...posts.map((post) => post.data.date.valueOf())));
   return first.toLocaleDateString('en-CA', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
+
+/** The years that have posts (UTC, so a Dec 31 late-night post stays in its year), newest first. */
+export function postYears<T extends Dated>(posts: T[]) {
+  return [...new Set(posts.map((post) => post.data.date.getUTCFullYear()))].sort((a, b) => b - a);
+}
+
+/**
+ * What a year's page links to. `years` is newest first, from postYears. Tabs only show once posts span
+ * two years; the newest year alone gets the strip; the oldest ends with "where the garden began".
+ */
+export function yearNav(years: number[], year: number) {
+  const i = years.indexOf(year);
+  const older = years[i + 1] as number | undefined;
+  return {
+    newest: year === years[0],
+    tabs: years.length > 1 ? years : [],
+    older,
+    newer: years[i - 1] as number | undefined,
+    began: older === undefined,
+  };
+}
+
+/** /blog for the newest year, so it has one address; /blog/2025 for the rest. */
+export function yearUrl(year: number, newest: boolean) {
+  return newest ? '/blog' : `/blog/${year}`;
+}

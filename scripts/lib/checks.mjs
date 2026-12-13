@@ -24,6 +24,17 @@ export function findPostProblems(posts, photoExists) {
   return problems;
 }
 
+/**
+ * Before the build: no post is named like a year, since /blog/2026 is that year's Field Notes page.
+ * `files` are the post filenames, drafts too, since a draft gets published later.
+ */
+export function findSlugYearProblems(files) {
+  return files
+    .map((file) => [file, file.replace(/\.md$/, '')])
+    .filter(([, slug]) => /^\d{4}$/.test(slug))
+    .map(([file, slug]) => `${file} has the same address as the ${slug} Field Notes page (/blog/${slug}); rename it`);
+}
+
 /** The longest a season line can be, in characters (an emoji counts as one). */
 export const SEASON_LINE_MAX = 80;
 

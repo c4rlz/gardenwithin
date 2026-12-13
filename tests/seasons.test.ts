@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { SEASON_NAMES, gardenBegan, notesCount, restingLine, scrapbookYear, seasonId, seasonOf, seasonRange, seasonStrip } from '../src/lib/seasons';
+import { SEASON_NAMES, gardenBegan, notesCount, postYears, restingLine, scrapbookYear, seasonId, seasonOf, seasonRange, seasonStrip, yearNav, yearUrl } from '../src/lib/seasons';
 
 const post = (date: string) => ({ data: { date: new Date(date) } });
 const posts = (...dates: string[]) => dates.map(post);
@@ -165,4 +165,54 @@ describe('seasonStrip', () => {
     const january = seasonStrip(posts('2026-01-05'), 2026, today).find((s) => s.season === 'Capricorn');
     expect(january).toMatchObject({ count: 1, id: 'capricorn' });
   });
+});
+
+describe('postYears', () => {
+  test('this repo’s notes are all 2026', () => {
+    expect(postYears(real)).toEqual([2026]);
+  });
+
+  test('newest first, each year once', () => {
+    expect(postYears(posts('2025-03-01', '2027-06-01', '2025-11-01', '2026-02-01', '2027-01-01'))).toEqual([2027, 2026, 2025]);
+  });
+
+  test('a post belongs to the year of its own date, read in UTC', () => {
+    expect(postYears(posts('2025-12-28'))).toEqual([2025]);
+    expect(postYears(posts('2026-01-05'))).toEqual([2026]);
+    expect(postYears(posts('2025-12-31T23:59Z'))).toEqual([2025]);
+  });
+});
+
+describe('scrapbookYear, one year per page', () => {
+  test('late-December posts sit at the top of their own year, and never in the next', () => {
+    const mixed = posts('2026-03-01', '2026-01-05', '2025-12-28', '2025-12-22', '2025-11-01');
+    const first = scrapbookYear(mixed, 2025, today)[0];
+    expect(first).toMatchObject({ kind: 'season', season: 'Capricorn', part: 'dec' });
+    if (first.kind === 'season') expect(dates(first.posts)).toEqual(['2025-12-28', '2025-12-22']);
+    const in2026 = scrapbookYear(mixed, 2026, today).flatMap((b) => (b.kind === 'season' ? dates(b.posts) : []));
+    expect(in2026).toEqual(['2026-03-01', '2026-01-05']);
+  });
+});
+
+describe('yearNav', () => {
+  test('one year: no tabs and nothing to turn to, so the garden began here', () => {
+    expect(yearNav([2026], 2026)).toEqual({ newest: true, tabs: [], older: undefined, newer: undefined, began: true });
+  });
+
+  test('three years: tabs newest first, and the years either side', () => {
+    const years = [2027, 2026, 2025];
+    expect(yearNav(years, 2027)).toEqual({ newest: true, tabs: years, older: 2026, newer: undefined, began: false });
+    expect(yearNav(years, 2026)).toMatchObject({ newest: false, tabs: years, older: 2025, newer: 2027, began: false });
+    expect(yearNav(years, 2025)).toMatchObject({ newest: false, older: undefined, newer: 2026, began: true });
+  });
+
+  test('years with none between are neighbours', () => {
+    expect(yearNav([2027, 2024], 2027)).toMatchObject({ older: 2024 });
+    expect(yearNav([2027, 2024], 2024)).toMatchObject({ newer: 2027 });
+  });
+});
+
+test('yearUrl: the newest year is /blog, older years have their own page', () => {
+  expect(yearUrl(2026, true)).toBe('/blog');
+  expect(yearUrl(2025, false)).toBe('/blog/2025');
 });
