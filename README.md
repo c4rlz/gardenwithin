@@ -72,12 +72,17 @@ Each day the site picks from the closest match it has:
 
 When more than one question fits, it moves to the next one each day, so a question tied to both a phase and a sign shows on its own whenever that moon comes round. The questions live in `src/content/questions.json`.
 
+## Season lines
+
+On /blog, each season can have a short handwritten line under its name, e.g. "release, balance, and a brand new chapter" under Libra season 2026. Add them in Pages CMS under **Season lines**: each has a **Year**, a **Season** and the **Line**. Each year's season gets its own line, and a Capricorn line shows on both of that year's Capricorn pieces (Jan 1–19 and Dec 22–31). The build stops if a year and season have two lines or a line is over 80 characters. The lines live in `src/content/season-lines.json`.
+
 ## Where things live
 
 | Path | What |
 | --- | --- |
 | `src/content/site.ts` | All page copy and links. Edit words here. |
 | `src/content/questions.json` | The questions to sit with on the home page (Pages CMS edits this) |
+| `src/content/season-lines.json` | The handwritten lines under each season on /blog (Pages CMS edits this) |
 | `src/content/blog/` | Field Notes, one Markdown file per post (filename = URL) |
 | `src/assets/blog/` | Field Notes photos (Pages CMS uploads land here) |
 | `.pages.yml` | Pages CMS editor setup |
