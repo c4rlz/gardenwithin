@@ -6,7 +6,6 @@ import { site } from '../content/site';
 import { getPosts } from '../lib/posts';
 import hero from '../assets/home-hero.jpg';
 import about from '../assets/home-about.jpg';
-import signoff from '../assets/home-signoff.png';
 
 const { home } = site;
 const latest = (await getPosts()).slice(0, 2);
@@ -40,7 +39,7 @@ const latest = (await getPosts()).slice(0, 2);
     <div>
       <h2>{home.about.title}</h2>
       {home.about.body.map((p) => <p>{p}</p>)}
-      <Image src={signoff} alt="Xo, C" class="signoff" />
+      <p class="signoff">love, carly</p>
     </div>
   </section>
 </Base>

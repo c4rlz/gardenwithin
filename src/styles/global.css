@@ -18,6 +18,7 @@
   --font-display: 'Cormorant Garamond Variable', Garamond, Georgia, serif;
   --font-serif: 'EB Garamond Variable', Garamond, Georgia, serif;
   --font-sans: 'Source Sans 3 Variable', system-ui, sans-serif;
+  --font-script: 'Pinyon Script', cursive;
 
   --measure: 38rem;
   --wide: 68rem;
@@ -163,5 +164,5 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5em 0; }
 /* Arched top, like a garden gate. Oversized radii collapse to a semicircle. */
 .arch { border-radius: 100vw 100vw var(--radius) var(--radius); }
 
-.signoff { width: 9rem; margin: 2rem 0 0; }
+.signoff { font-family: var(--font-script); font-size: 3.25rem; line-height: 1.2; color: var(--link); margin: 2rem 0 0; }
 
