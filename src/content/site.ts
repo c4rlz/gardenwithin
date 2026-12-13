@@ -23,6 +23,13 @@ export const site = {
       'But lately, my body has been getting louder, asking for a different rhythm than the one I’ve been taught to value.',
       'This space is a collection of field notes from that unfolding.',
     ],
+    // The cards' titles and lines come from the sky on the reader's day (src/lib/today.ts).
+    today: {
+      title: 'Today in the garden',
+      lede: 'Where we are in the turning of the year.',
+      moon: { label: 'The moon' },
+      year: { label: 'The astrological year' },
+    },
     notes: {
       title: 'Field Notes',
       body: [
