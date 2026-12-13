@@ -2,7 +2,7 @@
 
 The website for [gardenwithin.ca](https://gardenwithin.ca): field notes on living in rhythm with my inner seasons, plus tools and a way to work with me. Moved off Squarespace in 2026.
 
-Built with [Astro](https://astro.build) and plain CSS. The only JavaScript is a few lines that fade photos in as they load, the light and dark mode toggle, and the contact form sending in the background; page transitions use the browser's built-in view transitions.
+Built with [Astro](https://astro.build) and plain CSS. The only JavaScript is a few lines that fade photos in as they load, the light and dark mode toggle, the contact form sending in the background, and the home page's "Today in the garden" band looking up the reader's day in a sky table worked out at build time (the band stays hidden without JavaScript); page transitions use the browser's built-in view transitions.
 
 ## Run it
 
@@ -55,6 +55,9 @@ Every post ends with the handwritten "Xo, C" automatically; no need to add it.
 | `.pages.yml` | Pages CMS editor setup |
 | `src/pages/` | One file per page; `blog/[slug].astro` renders posts, `blog/page/[page].astro` the list pages after the first |
 | `src/lib/posts.ts` | Post helpers: sorting, Field Notes per page (`PAGE_SIZE`), card photo sizes |
+| `src/lib/sky.ts` | Moon, sign and season maths, copied from the Garden Within app (keep it identical) |
+| `src/lib/sky-table.ts` | Builds two years of sky (moon phase and sign per day, full and new moons, sun sign changes) at build time |
+| `src/lib/today.ts` | Looks up the reader's day in that table and words the "Today in the garden" cards; runs in the browser |
 | `src/styles/global.css` | Midnight rose palette (light and dark) and fonts, buttons, photo fade-in, page transitions |
 | `src/assets/` | Photos used on pages |
 | `public/_redirects` | Old Squarespace URLs that moved (post URLs didn't) |
