@@ -15,7 +15,7 @@ const tiny = await getImage({ src: cover, width: 24, height: 30, fit: 'cover', f
 ---
 
 <article class="card" style={`--i: ${Math.min(index, 8)}`}>
-  <a href={`/blog/${post.id}`} class="cover" tabindex="-1" aria-hidden="true" style={`view-transition-name: ${coverTransitionName(post.id)}; --tiny: url("${tiny.src}")`}>
+  <a href={`/blog/${post.id}`} class="cover tint" tabindex="-1" aria-hidden="true" style={`view-transition-name: ${coverTransitionName(post.id)}; --tiny: url("${tiny.src}")`}>
     <Image src={cover} alt={coverAlt} {...cardImage} class="photo" />
   </a>
   <p class="eyebrow"><time datetime={date.toISOString()}>{formatDate(date)}</time></p>
