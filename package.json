@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-posts.mjs && astro check && astro build && node scripts/check-links.mjs",
+    "build": "node scripts/check-posts.mjs && astro check && astro build && pagefind --site dist && node scripts/check-links.mjs",
     "preview": "astro preview",
     "photos": "node scripts/tidy-photos.mjs",
     "compress": "node scripts/compress.mjs",

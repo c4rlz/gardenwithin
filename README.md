@@ -2,7 +2,7 @@
 
 The website for [gardenwithin.ca](https://gardenwithin.ca): field notes on living in rhythm with my inner seasons, plus tools and a way to work with me. Moved off Squarespace in 2026.
 
-Built with [Astro](https://astro.build) and plain CSS. The only JavaScript is a few lines that fade photos in as they load, the light and dark mode toggle, the contact form sending in the background, and the home page's "Today in the garden" band looking up the reader's day in a sky table worked out at build time (the band stays hidden without JavaScript); page transitions use the browser's built-in view transitions.
+Built with [Astro](https://astro.build) and plain CSS. The only JavaScript is a few lines that fade photos in as they load, the light and dark mode toggle, the contact form sending in the background, and the home page's "Today in the garden" band looking up the reader's day in a sky table worked out at build time (the band stays hidden without JavaScript), and the Field Notes search, which loads a [Pagefind](https://pagefind.app) index built with the site the first time someone types (the field stays hidden without JavaScript); page transitions use the browser's built-in view transitions.
 
 ## Run it
 
@@ -11,7 +11,7 @@ Needs Node 22.12+; developed on Node 26 (`nvm use` picks it up from `.nvmrc`).
 ```sh
 npm install
 npm run dev       # http://localhost:4321
-npm run build     # check posts, type-check, build to dist/, then check links
+npm run build     # check posts, type-check, build to dist/, index posts for search, then check links
 npm run preview   # serve the built site
 npm test          # tests for the post checks, photo tidy-up, sky table and questions
 ```
@@ -89,6 +89,7 @@ On /blog, each season can have a short handwritten line under its name, e.g. "re
 | `src/pages/` | One file per page; `blog/[slug].astro` renders posts, `blog/index.astro` the Field Notes scrapbook |
 | `src/lib/posts.ts` | Post helpers: sorting, card and polaroid photo sizes |
 | `src/lib/seasons.ts` | Zodiac seasons from fixed dates, and how the Field Notes scrapbook groups posts into them |
+| `src/lib/search.ts` | Field Notes search: the season and bucket words each post adds to the index, and the results' wording and highlighted excerpts. Search only works on the built site (`npm run build && npm run preview`) |
 | `src/lib/sky.ts` | Moon, sign and season maths, copied from the Garden Within app (keep it identical) |
 | `src/lib/sky-table.ts` | Builds two years of sky (moon phase and sign per day, full and new moons, sun sign changes, wheel of the year festivals) at build time |
 | `src/lib/today.ts` | Looks up the reader's day in that table and words the "Today in the garden" cards; runs in the browser |

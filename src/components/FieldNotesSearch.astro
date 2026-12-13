@@ -1,0 +1,240 @@
+---
+import { site } from '../content/site';
+
+// Searches every post with Pagefind, whose index `npm run build` writes to dist/pagefind/. While the
+// field has text, the scrapbook (.scrapbook in FieldNotesPage.astro) is hidden and results show here.
+const copy = site.fieldNotes.search;
+---
+
+<div class="search" role="search">
+  <label class="visually-hidden" for="field-notes-search">{copy.label}</label>
+  <div class="field">
+    <svg class="icon" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+      <circle cx="8.5" cy="8.5" r="5.75" />
+      <path d="M13 13 L17.5 17.5" stroke-linecap="round" />
+    </svg>
+    <input id="field-notes-search" type="search" placeholder={copy.placeholder} autocomplete="off" spellcheck="false" />
+    <button type="button" class="clear" aria-label={copy.clear} hidden>✕</button>
+  </div>
+</div>
+
+<div class="results" aria-live="polite" hidden>
+  <h2 class="heading"></h2>
+  <p class="every-year">{copy.everyYear}</p>
+  <ol class="list"></ol>
+</div>
+
+<template id="field-notes-none">
+  <div class="none">
+    <p class="none-line">{copy.none}</p>
+    <p class="dev-note" hidden>{copy.devNote}</p>
+    <p class="try">{copy.tryAnother}</p>
+    <div class="suggestions">
+      {copy.suggestions.map((word) => <button type="button" class="button secondary" data-word={word}>{word}</button>)}
+    </div>
+  </div>
+</template>
+
+<script>
+  import { highlightExcerpt, resultHref, resultLine, resultsHeading } from '../lib/search';
+
+  // The bits of Pagefind's browser API used here.
+  type PagefindResult = { url: string; excerpt: string; meta: { title?: string; image?: string; season?: string; date?: string } };
+  type Pagefind = {
+    debouncedSearch: (query: string, options?: object, wait?: number) => Promise<{ results: { data: () => Promise<PagefindResult> }[] } | null>;
+  };
+
+  const input = document.querySelector<HTMLInputElement>('#field-notes-search')!;
+  const clear = document.querySelector<HTMLButtonElement>('.search .clear')!;
+  const results = document.querySelector<HTMLElement>('.results')!;
+  const heading = results.querySelector<HTMLElement>('.heading')!;
+  const everyYear = results.querySelector<HTMLElement>('.every-year')!;
+  const list = results.querySelector<HTMLOListElement>('.list')!;
+  const none = document.querySelector<HTMLTemplateElement>('#field-notes-none')!;
+  const scrapbook = document.querySelector<HTMLElement>('.scrapbook');
+
+  // Loaded the first time someone types. There's no index in `npm run dev`, so it can fail. A
+  // variable keeps Vite from trying to bundle or resolve it.
+  const PAGEFIND = '/pagefind/pagefind.js';
+  let pagefind: Promise<Pagefind | undefined> | undefined;
+  const loadPagefind = () => (pagefind ??= import(/* @vite-ignore */ PAGEFIND).then((api: Pagefind) => api, () => undefined));
+
+  function showScrapbook() {
+    results.hidden = true;
+    list.replaceChildren();
+    results.querySelector('.none')?.remove();
+    if (scrapbook) scrapbook.hidden = false;
+  }
+
+  function showNone(devNote = false) {
+    heading.textContent = '';
+    heading.hidden = true;
+    everyYear.hidden = true;
+    list.replaceChildren();
+    results.querySelector('.none')?.remove();
+    const block = none.content.cloneNode(true) as DocumentFragment;
+    block.querySelector<HTMLElement>('.dev-note')!.hidden = !devNote;
+    results.append(block);
+  }
+
+  function resultItem(result: PagefindResult) {
+    const link = document.createElement('a');
+    link.href = resultHref(result.url);
+    if (result.meta.image) {
+      const img = document.createElement('img');
+      img.className = 'cover';
+      img.src = result.meta.image;
+      img.alt = '';
+      img.width = 72;
+      img.height = 72;
+      img.loading = 'lazy';
+      link.append(img);
+    }
+    const text = document.createElement('span');
+    text.className = 'text';
+    const line = document.createElement('span');
+    line.className = 'line';
+    line.textContent = resultLine(result.meta.season ?? '', result.meta.date ?? '');
+    const title = document.createElement('h3');
+    title.textContent = result.meta.title ?? '';
+    const excerpt = document.createElement('p');
+    excerpt.className = 'excerpt';
+    excerpt.innerHTML = highlightExcerpt(result.excerpt); // escaped apart from <mark>
+    text.append(line, title, excerpt);
+    link.append(text);
+    const item = document.createElement('li');
+    item.append(link);
+    return item;
+  }
+
+  async function search() {
+    const query = input.value.trim();
+    clear.hidden = input.value === '';
+    if (query === '') return showScrapbook();
+    if (scrapbook) scrapbook.hidden = true;
+    results.hidden = false;
+
+    const api = await loadPagefind();
+    if (!api) return query === input.value.trim() && showNone(true);
+    const found = await api.debouncedSearch(query, { sort: { date: 'desc' } }, 150);
+    if (!found || query !== input.value.trim()) return; // a newer search is on its way
+    const data = await Promise.all(found.results.map((result) => result.data()));
+    if (query !== input.value.trim()) return;
+
+    if (data.length === 0) return showNone();
+    results.querySelector('.none')?.remove();
+    heading.hidden = false;
+    everyYear.hidden = false;
+    heading.textContent = resultsHeading(data.length, query);
+    list.replaceChildren(...data.map(resultItem));
+  }
+
+  function reset() {
+    input.value = '';
+    clear.hidden = true;
+    showScrapbook();
+    input.focus();
+  }
+
+  input.addEventListener('input', search);
+  if (input.value) search(); // the browser kept a query, e.g. after going back
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && input.value !== '') {
+      event.preventDefault();
+      reset();
+    }
+  });
+  clear.addEventListener('click', reset);
+  results.addEventListener('click', (event) => {
+    const word = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-word]')?.dataset.word;
+    if (!word) return;
+    input.value = word;
+    input.focus();
+    search();
+  });
+</script>
+
+<style>
+  .search { max-width: 34rem; margin: 0 auto clamp(2rem, 5vw, 3rem); }
+  .field { position: relative; }
+  .icon { position: absolute; left: 1.25rem; top: 50%; translate: 0 -50%; color: var(--label); pointer-events: none; }
+  input {
+    width: 100%;
+    min-height: 56px;
+    padding: 0.6rem 3.25rem 0.6rem 3.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    appearance: none;
+  }
+  input::placeholder { color: var(--label); opacity: 1; }
+  input:focus { outline: 2px solid var(--deco); outline-offset: 2px; border-color: var(--deco); }
+  input::-webkit-search-cancel-button { appearance: none; }
+  .clear {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .clear:hover { color: var(--text); background: var(--bg); }
+  .clear[hidden] { display: none; }
+  /* Without JS there's nothing to search with, so the field isn't shown. */
+  :global(:root:not(.js)) .search, :global(:root:not(.js)) .results { display: none; }
+
+  .results { max-width: 48rem; margin: 0 auto; }
+  .heading { margin: 0 0 0.25rem; font-style: italic; font-weight: 400; text-align: center; }
+  .every-year {
+    margin: 0 0 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--label);
+    text-align: center;
+  }
+  [hidden] { display: none; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list :global(li) { border-top: 1px solid var(--rule); }
+  .list :global(li:last-child) { border-bottom: 1px solid var(--rule); }
+  .list :global(a) {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 22px 0;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .list :global(.cover) { flex: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--surface); }
+  .list :global(.text) { display: grid; gap: 0.2rem; min-width: 0; }
+  .list :global(.line) { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); }
+  .list :global(h3) { margin: 0; font-family: var(--font-display); font-size: 1.8rem; font-weight: 400; line-height: 1.15; }
+  .list :global(a:hover h3) { color: var(--link); }
+  .list :global(.excerpt) { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--muted); }
+  .list :global(mark) { padding: 0 0.1em; border-radius: 2px; background: color-mix(in srgb, var(--deco) 40%, transparent); color: var(--text); }
+
+  .results :global(.none) { padding: 1rem 0 2rem; text-align: center; }
+  .results :global(.none-line) { margin: 0 0 0.75rem; font-family: var(--font-script); font-size: 2.2rem; line-height: 1.3; color: var(--link); }
+  .results :global(.dev-note), .results :global(.try) { margin: 0 0 1rem; color: var(--muted); }
+  .results :global(.dev-note[hidden]) { display: none; }
+  .results :global(.suggestions) { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .results :global(.suggestions .button) { margin-top: 0; }
+
+  @media (max-width: 40rem) {
+    .list :global(a) { gap: 1rem; }
+    .list :global(h3) { font-size: 1.45rem; }
+  }
+</style>
