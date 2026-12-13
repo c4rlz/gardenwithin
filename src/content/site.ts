@@ -5,7 +5,7 @@ export const site = {
   name: 'The Garden Within',
   description:
     'Field notes on living slower, in rhythm with my inner seasons, and in conversation with my body.',
-  instagram: 'https://instagram.com/being.radiant',
+  instagram: 'https://instagram.com/tend.the.garden.within',
 
   nav: [
     { href: '/', label: 'Home' },
