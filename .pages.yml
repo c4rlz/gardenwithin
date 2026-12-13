@@ -50,6 +50,10 @@ content:
         label: Cover photo description
         description: What's in the photo, for people using screen readers.
         type: string
+      - name: question
+        label: A question to sit with
+        description: Optional. Shown at the end of the post with a button to share it.
+        type: string
       - name: draft
         label: Draft (hidden from the site)
         type: boolean
