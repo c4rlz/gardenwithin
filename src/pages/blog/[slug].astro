@@ -1,4 +1,5 @@
 ---
+import { bucketUrl } from '../../lib/buckets';
 import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
@@ -32,7 +33,7 @@ const postUrl = new URL(`/blog/${post.id}`, Astro.site).href;
 <Base title={title} description={description} image={ogImage.src} published={date}>
   <article>
     <header class="prose head">
-      <p class="eyebrow">{bucket && <span class="bucket">{bucket}</span>}<time datetime={date.toISOString()}>{formatDate(date)}</time></p>
+      <p class="eyebrow">{bucket && <a class="bucket" href={bucketUrl(bucket)}>{bucket}</a>}<time datetime={date.toISOString()}>{formatDate(date)}</time></p>
       <h1>{title}</h1>
       <MoonPhases class="head-moons" />
     </header>

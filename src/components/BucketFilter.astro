@@ -1,0 +1,43 @@
+---
+import { bucketUrl, type Bucket } from '../lib/buckets';
+
+interface Props {
+  /** Buckets that have posts; the row is left out when there are none. */
+  buckets: Bucket[];
+  /** The bucket being shown, or none for all Field Notes. */
+  current?: Bucket;
+}
+
+const { buckets, current } = Astro.props;
+---
+
+{
+  buckets.length > 0 && (
+    <nav class="filter" aria-label="Field Notes by bucket">
+      <a class="chip" href="/blog" aria-current={current ? undefined : 'page'}>All</a>
+      {buckets.map((bucket) => (
+        <a class="chip" href={bucketUrl(bucket)} aria-current={bucket === current ? 'page' : undefined}>{bucket}</a>
+      ))}
+    </nav>
+  )
+}
+
+<style>
+  .filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0 auto clamp(2.5rem, 6vw, 3.5rem); }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .chip:hover { border-color: var(--deco); color: var(--text); }
+  .chip[aria-current='page'] { border-color: var(--deco); color: var(--text); }
+</style>
