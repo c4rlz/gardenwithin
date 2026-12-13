@@ -196,6 +196,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5em 0; }
   border-radius: 50% 50% 50% 50% / calc(var(--arch-top, 270px) + 20px) calc(var(--arch-top, 270px) + 20px) calc(var(--arch-bottom, 24px) + 20px) calc(var(--arch-bottom, 24px) + 20px);
   pointer-events: none;
 }
+/* A softly rounded thin outline, for screenshots and embeds. */
+.soft-frame { border: 1px solid var(--deco); border-radius: 20px; overflow: hidden; }
 
 /* A soft rose wash over a photo, on its wrapper (images can't have pseudo-elements). */
 .tint { position: relative; overflow: hidden; isolation: isolate; }
