@@ -2,13 +2,22 @@
 // so nothing the browser loads may import this file.
 
 import * as Astronomy from 'astronomy-engine';
-import { SIGNS, newMoonsBetween, skyFor, type LocalDate, type MoonPhaseName } from './sky';
+import { SIGNS, newMoonsBetween, skyFor, turningPointsBetween, type LocalDate, type MoonPhaseName } from './sky';
 import type { SkyTable } from './today';
 
 const DAY_MS = 86_400_000;
 const PHASES: MoonPhaseName[] = ['New moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full moon', 'Waning gibbous', 'Last quarter', 'Waning crescent'];
 /** Events run this far past the end, so the last days in the table still have a "next" one. */
 const LOOKAHEAD_DAYS = 45;
+/** Festivals run further both ways: they can be about 47 days apart, and the first day needs the one before it. */
+const WHEEL_MARGIN_DAYS = 60;
+/** The app's names for the solstices and equinoxes; the cross-quarter days keep theirs. */
+export const WHEEL_NAMES: Record<string, string> = {
+  'Spring equinox': 'Ostara',
+  'Summer solstice': 'Litha',
+  'Autumn equinox': 'Mabon',
+  'Winter solstice': 'Yule',
+};
 
 function localDateIn(instant: Date, timeZone: string): LocalDate {
   return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(instant);
@@ -23,7 +32,7 @@ export function todayIn(timeZone: string, now = new Date()): LocalDate {
   return localDateIn(now, timeZone);
 }
 
-/** The moon phase and sign for each day from `start` through two years on, plus full moons, new moons and sun sign changes. */
+/** The moon phase and sign for each day from `start` through two years on, plus full moons, new moons, sun sign changes and festivals. */
 export function buildSkyTable(start: LocalDate, timeZone = 'America/Vancouver'): SkyTable {
   const [y, m, d] = start.split('-').map(Number);
   const end = new Date(Date.UTC(y! + 2, m! - 1, d!)).toISOString().slice(0, 10);
@@ -62,5 +71,8 @@ export function buildSkyTable(start: LocalDate, timeZone = 'America/Vancouver'):
   const first = changes.findLastIndex((c) => c.date <= start);
   const sunSigns = changes.slice(Math.max(first, 0));
 
-  return { start, end, phases: PHASES, signs: [...SIGNS], moon, fullMoons, newMoons, sunSigns };
+  const wheel = turningPointsBetween(addDays(start, -WHEEL_MARGIN_DAYS), addDays(end, WHEEL_MARGIN_DAYS), timeZone)
+    .map((e) => ({ date: e.date, name: WHEEL_NAMES[e.name] ?? e.name }));
+
+  return { start, end, phases: PHASES, signs: [...SIGNS], moon, fullMoons, newMoons, sunSigns, wheel };
 }
