@@ -18,7 +18,7 @@ npm test          # tests for the post checks, photo tidy-up, sky table and ques
 
 ## Write a Field Note
 
-Posts are edited in [Pages CMS](https://app.pagescms.org): sign in with GitHub, open this repo, then **Field Notes → Add an entry**. Saving commits to `main` and Cloudflare rebuilds the site in a minute or two. Tick **Draft** to save without publishing. Cover photo and description can be left empty: a post without a cover uses the ferns from the home page, and one without a description uses its first sentence. **Bucket** is optional too; when it's set, it shows as a label beside the date.
+Posts are edited in [Pages CMS](https://app.pagescms.org): sign in with GitHub, open this repo, then **Field Notes → Add an entry**. Saving commits to `main` and Cloudflare rebuilds the site in a minute or two. Tick **Draft** to save without publishing. Cover photo and description can be left empty: a post without a cover uses a photo of ferns, and one without a description uses its first sentence. **Bucket** is optional too; when it's set, it shows as a label beside the date.
 
 If a save would break the site, it doesn't go live (the site stays as it was) and GitHub emails you what's wrong, e.g. "grief.md uses the photo x.jpg, which isn't in src/assets/blog" or "/blog/grief links to /blog/greif, which doesn't exist". Fix it in Pages CMS and save again. The checks: every photo a post uses exists, published posts have writing in them, and every link to a page on the site leads somewhere (`scripts/check-posts.mjs`, `scripts/check-links.mjs`).
 
@@ -42,6 +42,19 @@ Write here. Images: ![alt text](../../assets/blog/another-photo.jpg)
 Full-size photos are fine. After each save, a GitHub Action (`.github/workflows/tidy-photos.yml`) names a post's photos after it (`my-new-note.jpg` for the cover, then `my-new-note-2.jpg`… for photos in the post), updates the post to match, and shrinks originals to 2400px on the long side. If Pages CMS then says the post changed, reload it. To run the same tidy-up locally: `npm run photos`. The build makes the small compressed copies visitors actually download.
 
 To get photos ready before uploading (HEIC, PNG, WebP… → JPEG, upright, 2400px, compressed, location data stripped): `npm run compress -- ~/Downloads/IMG_5118.HEIC ~/Desktop/some-folder`. Copies land in `./compressed`; originals aren't touched. Options: `-o <dir>`, `-m <px>`, `-q <quality>`. Run `npm link` once in this folder to use it from anywhere as `garden-compress`.
+
+### Cropping photos
+
+Photos are cropped to fit their frame, from the middle out, so keep the subject near the centre.
+
+| Where | Shape | Crop to |
+| --- | --- | --- |
+| Home hero (`src/assets/home-hero.jpg`) | Oval arch | 4:5 portrait, with space above the subject: the arch cuts off the top corners |
+| About (`src/assets/home-about.jpg`) | Rounded rectangle | 4:5 portrait |
+| Field Notes cards | Rounded rectangle | 4:3 landscape |
+| Cover at the top of a Field Note | Rounded rectangle | 3:2 landscape |
+
+A Field Note's cover is used for both its card and the top of the post, so a landscape photo with the subject in the middle suits both. Portrait covers work too, but only a band across the middle shows.
 
 Every post ends with the handwritten "Xo, C" automatically; no need to add it.
 

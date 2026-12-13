@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import defaultCover from '../assets/home-hero.jpg';
+import defaultCover from '../assets/ferns.jpg';
 import { firstSentence } from './excerpt';
 
 /** Published Field Notes, newest first, with a cover and description filled in where they were left empty. */
