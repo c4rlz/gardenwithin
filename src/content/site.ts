@@ -5,7 +5,10 @@ export const site = {
   name: 'The Garden Within',
   description:
     'Field notes on living slower, in rhythm with my inner seasons, and in conversation with my body.',
-  instagram: 'https://instagram.com/tend.the.garden.within',
+  instagram: 'https://instagram.com/tend.gardenwithin',
+  // The K'ómoks First Nation's recommended wording, in the first person.
+  landAcknowledgement:
+    'I respectfully acknowledge that I live, write and work on the Unceded Traditional Territory of the K’ómoks First Nation, the traditional keepers of this land.',
 
   nav: [
     { href: '/', label: 'Home' },
@@ -88,6 +91,36 @@ export const site = {
       'Each session begins by slowing down and noticing what’s alive for you right now. From there, we gently untangle what you’re carrying and find one small, doable step for the season you’re in. Between sessions, you’ll have simple practices and tools, shaped around who you are and what you need. No giant plan for reinventing your life. Just steady tending, one step at a time.',
       'This is a good fit if you’re a dreamer who struggles to bring your ideas down to Earth, if you’re moving through a layoff, burnout or a big transition, or if you’ve spent years pushing past what your body is asking for. It isn’t therapy or medical care, and it isn’t a productivity program. If you’re looking for a quick fix or someone to keep you hustling, I’m probably not your person.',
     ],
+    // What I offer, shown as cards with illustrated icons. `soon` shows "Coming soon" and links to Contact.
+    offerings: {
+      title: 'Ways to work together',
+      items: [
+        {
+          icon: 'sessions',
+          title: '1:1 tending sessions',
+          body: 'One-to-one sessions to slow down, gently untangle what you’re carrying, and find one small, doable step for the season you’re in.',
+          soon: false,
+        },
+        {
+          icon: 'reiki',
+          title: 'Reiki',
+          body: 'Usui and Holy Fire Reiki: a quiet hour to rest, soften and let your body settle.',
+          soon: false,
+        },
+        {
+          icon: 'circles',
+          title: 'Women’s circles',
+          body: 'Seasonal gatherings to slow down together, share what’s stirring, and remember you’re not alone.',
+          soon: true,
+        },
+        {
+          icon: 'yoga',
+          title: 'Yoga',
+          body: 'Gentle, cyclical yoga that follows your energy, once my teacher training is complete.',
+          soon: true,
+        },
+      ],
+    },
     call: {
       title: 'A free 15-minute call',
       body: 'A short, no-pressure conversation to see whether working together feels right.',
