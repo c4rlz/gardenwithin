@@ -4,6 +4,8 @@ date: 2026-09-28
 description: "What if, instead of immediately trying to recreate what I had, I gave myself space to discover what I actually want next?"
 cover: ../../assets/blog/fully-receiving-the-gift-of-a-layoff.jpg
 coverAlt: ""
+question: "What would you choose if you didn't rush to recreate what you had?"
+bucket: "Unlearning"
 ---
 
 Today I got news that my company is going through a restructuring and I’ve been made redundant.

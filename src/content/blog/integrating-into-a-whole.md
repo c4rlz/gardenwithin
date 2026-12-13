@@ -4,6 +4,8 @@ date: 2026-10-06
 description: "I've experienced so much magic and synchronicity in my personal life, and very little in my professional life. As I wrote this, I finally understood why."
 cover: ../../assets/blog/integrating-into-a-whole.jpeg
 coverAlt: ""
+question: "Where are you hiding part of yourself to fit in?"
+bucket: "Unlearning"
 ---
 
 I've always considered who I am at work to be vastly different from who I am outside of work.

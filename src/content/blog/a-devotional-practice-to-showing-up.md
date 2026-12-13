@@ -4,6 +4,8 @@ date: 2026-09-22
 description: "The daily steps I’m taking to bring my dreams down to Earth."
 cover: ../../assets/blog/a-devotional-practice-to-showing-up.jpg
 coverAlt: ""
+question: "What is one small action that would bring you closer to your dream?"
+bucket: "Everyday magic"
 ---
 
 I am a dreamer. I have lots of ideas. I have idealistic visions of a world of immense beauty that bring me great joy.

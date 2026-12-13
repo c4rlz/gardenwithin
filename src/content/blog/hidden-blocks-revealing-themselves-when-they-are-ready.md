@@ -6,6 +6,8 @@ description: Sometimes a rejection stings less than what it reveals. Notes on
 cover: ../../assets/blog/hidden-blocks-revealing-themselves-when-they-are-ready.jpg
 coverAlt: A hopeful photo of pampus grass
 draft: false
+question: "What would change if being seen could feel fun?"
+bucket: "Unlearning"
 ---
 The past week or so I've been very caught up on a particular role and company. 
 

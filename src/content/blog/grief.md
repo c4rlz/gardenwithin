@@ -4,6 +4,8 @@ date: 2026-07-15
 description: "One of the great beauties of Life is that it is temporary, and this week I am learning the lesson of fully meeting Grief."
 cover: ../../assets/blog/grief.jpg
 coverAlt: ""
+question: "What grief has been waiting for room to be felt?"
+bucket: "Cycles & nature"
 ---
 
 One of the great beauties of Life is that it is temporary, and this week I am learning the lesson of fully meeting Grief.

@@ -4,6 +4,8 @@ date: 2026-09-30
 description: "No giant plan for reinventing my life. Just a commitment to keep showing up in each moment."
 cover: ../../assets/blog/living-my-ideal-days.jpeg
 coverAlt: ""
+question: "What would make today one of your ideal days?"
+bucket: "Everyday magic"
 ---
 
 Yesterday was my final day of work. As of today, I am officially unemployed.
