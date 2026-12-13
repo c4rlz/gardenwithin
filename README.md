@@ -13,7 +13,7 @@ npm install
 npm run dev       # http://localhost:4321
 npm run build     # check posts, type-check, build to dist/, then check links
 npm run preview   # serve the built site
-npm test          # tests for the post checks, description fallback and photo tidy-up
+npm test          # tests for the post checks, photo tidy-up, sky table and questions
 ```
 
 ## Write a Field Note
@@ -45,11 +45,24 @@ To get photos ready before uploading (HEIC, PNG, WebP… → JPEG, upright, 2400
 
 Every post ends with the handwritten "Xo, C" automatically; no need to add it.
 
+## Questions to sit with
+
+The home page's "Today in the garden" band ends with a question chosen for the reader's day. Edit them in Pages CMS under **Questions**: each has a question, a **Moon phase** and a **Moon sign**, and either can be left as **Any**.
+
+Each day the site picks from the closest match it has:
+
+1. Questions tied to both today's moon phase and sign (e.g. Full moon + Leo).
+2. Otherwise, questions tied to just today's phase together with those tied to just today's sign.
+3. Otherwise, questions with Any for both.
+
+When more than one question fits, it moves to the next one each day, so a question tied to both a phase and a sign shows on its own whenever that moon comes round. The questions live in `src/content/questions.json`.
+
 ## Where things live
 
 | Path | What |
 | --- | --- |
 | `src/content/site.ts` | All page copy and links. Edit words here. |
+| `src/content/questions.json` | The questions to sit with on the home page (Pages CMS edits this) |
 | `src/content/blog/` | Field Notes, one Markdown file per post (filename = URL) |
 | `src/assets/blog/` | Field Notes photos (Pages CMS uploads land here) |
 | `.pages.yml` | Pages CMS editor setup |
@@ -58,6 +71,7 @@ Every post ends with the handwritten "Xo, C" automatically; no need to add it.
 | `src/lib/sky.ts` | Moon, sign and season maths, copied from the Garden Within app (keep it identical) |
 | `src/lib/sky-table.ts` | Builds two years of sky (moon phase and sign per day, full and new moons, sun sign changes, wheel of the year festivals) at build time |
 | `src/lib/today.ts` | Looks up the reader's day in that table and words the "Today in the garden" cards; runs in the browser |
+| `src/lib/questions.ts` | Picks the day's question from the moon's phase and sign; runs in the browser (`question-schema.ts` checks the file at build time) |
 | `src/lib/lunar-new-year.ts` | Lunar New Year dates with their element and animal, 2026–2035. Extend it before 2035: a test fails once it covers less than three years ahead, and the Chinese year card hides when it runs out |
 | `src/styles/global.css` | Midnight rose palette (light and dark) and fonts, buttons, photo fade-in, page transitions |
 | `src/assets/` | Photos used on pages |

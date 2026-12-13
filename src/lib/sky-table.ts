@@ -6,7 +6,7 @@ import { SIGNS, newMoonsBetween, skyFor, turningPointsBetween, type LocalDate, t
 import type { SkyTable } from './today';
 
 const DAY_MS = 86_400_000;
-const PHASES: MoonPhaseName[] = ['New moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full moon', 'Waning gibbous', 'Last quarter', 'Waning crescent'];
+export const PHASES: MoonPhaseName[] = ['New moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full moon', 'Waning gibbous', 'Last quarter', 'Waning crescent'];
 /** Events run this far past the end, so the last days in the table still have a "next" one. */
 const LOOKAHEAD_DAYS = 45;
 /** Festivals run further both ways: they can be about 47 days apart, and the first day needs the one before it. */

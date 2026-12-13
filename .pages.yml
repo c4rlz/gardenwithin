@@ -1,4 +1,4 @@
-# Pages CMS (https://app.pagescms.org): the editor for Field Notes.
+# Pages CMS (https://app.pagescms.org): the editor for Field Notes and the questions to sit with.
 # Saving in Pages CMS commits to this repo; Cloudflare rebuilds the site.
 
 media:
@@ -70,3 +70,31 @@ content:
         options:
           format: markdown
           media: blog
+
+  # The questions under "Today in the garden" on the home page. The file is one list of questions.
+  - name: questions
+    label: Questions
+    type: file
+    path: src/content/questions.json
+    format: json
+    list: true
+    fields:
+      - name: question
+        label: Question
+        type: text
+        required: true
+      # Phases and signs: keep in step with QUESTION_PHASES and QUESTION_SIGNS in src/lib/question-schema.ts.
+      - name: phase
+        label: Moon phase
+        description: Leave as Any to use this question whatever the moon's phase.
+        type: select
+        default: Any
+        options:
+          values: ["Any", "New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"]
+      - name: sign
+        label: Moon sign
+        description: Leave as Any to use this question whatever sign the moon is in. A question with both a phase and a sign is shown first when both match.
+        type: select
+        default: Any
+        options:
+          values: ["Any", "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]

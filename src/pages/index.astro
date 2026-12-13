@@ -8,6 +8,8 @@ import SkyCard from '../components/SkyCard.astro';
 import { site } from '../content/site';
 import { getPosts } from '../lib/posts';
 import { buildSkyTable, todayIn } from '../lib/sky-table';
+import { questionsSchema } from '../lib/question-schema';
+import rawQuestions from '../content/questions.json';
 import hero from '../assets/home-hero.jpg';
 import about from '../assets/home-about.jpg';
 
@@ -15,6 +17,8 @@ const { home } = site;
 const latest = (await getPosts()).slice(0, 2);
 // Two years of sky from the build date; the script below picks out the reader's day.
 const sky = buildSkyTable(todayIn('America/Vancouver'));
+// All the questions go to the browser, which picks one for the reader's moon.
+const questions = questionsSchema.parse(rawQuestions);
 ---
 
 <Base>
@@ -75,8 +79,14 @@ const sky = buildSkyTable(todayIn('America/Vancouver'));
           </svg>
         </SkyCard>
       </div>
+      <!-- Hidden on its own when no question fits today. -->
+      <div class="today-question" hidden>
+        <p class="eyebrow">{home.today.question.label}</p>
+        <p class="today-question-text" data-question></p>
+      </div>
     </div>
     <script type="application/json" id="sky-table" set:html={JSON.stringify(sky)} />
+    <script type="application/json" id="questions" set:html={JSON.stringify(questions)} />
   </section>
 
   <section class="section wrap split notes">
@@ -101,6 +111,7 @@ const sky = buildSkyTable(todayIn('America/Vancouver'));
 
 <script>
   import { localDate, lookupSky, skyLines, type SkyTable } from '../lib/today';
+  import { pickQuestion, type Question } from '../lib/questions';
 
   // Fill the band from the table for the reader's own date, then show it. Anything missing keeps it hidden.
   const band = document.querySelector<HTMLElement>('.today');
@@ -117,6 +128,16 @@ const sky = buildSkyTable(todayIn('America/Vancouver'));
         card.querySelector('[data-sky-title]')!.textContent = words.title;
         card.querySelector('[data-sky-line]')!.textContent = words.line;
       }
+      // A missing or broken question list hides just the question.
+      try {
+        const questions = JSON.parse(document.getElementById('questions')?.textContent ?? '') as Question[];
+        const question = pickQuestion(questions, today.moon.phase, today.moon.sign, today.date);
+        const block = band.querySelector<HTMLElement>('.today-question');
+        if (question && block) {
+          block.querySelector('[data-question]')!.textContent = question;
+          block.hidden = false;
+        }
+      } catch {}
       band.hidden = false;
     }
   } catch {}
@@ -161,6 +182,19 @@ const sky = buildSkyTable(todayIn('America/Vancouver'));
   .today-cards { display: grid; gap: 1.5rem; max-width: 44rem; margin: 0 auto; }
   @media (min-width: 40rem) {
     .today-cards { grid-template-columns: 1fr 1fr; }
+  }
+  .today-question { margin-top: 3rem; }
+  .today-question[hidden] { display: none; }
+  .today-question-text {
+    max-width: 36rem;
+    margin: 0 auto;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 2.5rem;
+    line-height: 1.25;
+    color: var(--link);
+    text-wrap: balance;
   }
   .notes-intro { max-width: 26rem; }
   @media (min-width: 52rem) {
