@@ -109,7 +109,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5em 0; }
   margin: 0 0 0.75rem;
 }
 /* A post's bucket, before its date: "Unlearning · Nov 5, 2026". */
-.eyebrow .bucket { color: var(--link); }
+.eyebrow .bucket { color: var(--link); text-decoration: none; }
+.eyebrow a.bucket:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 .eyebrow .bucket::after { content: '·'; margin: 0 0.6em; color: var(--label); }
 
 .lede {

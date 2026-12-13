@@ -1,0 +1,44 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Ornament from '../../../components/Ornament.astro';
+import PostGrid from '../../../components/PostGrid.astro';
+import BucketFilter from '../../../components/BucketFilter.astro';
+import { getPosts } from '../../../lib/posts';
+import { bucketSlug, bucketsInUse, type Bucket } from '../../../lib/buckets';
+
+// One page per bucket that has posts, listing all of them newest first (no paging: a bucket is small).
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const buckets = bucketsInUse(posts);
+  return buckets.map((bucket) => ({
+    params: { bucket: bucketSlug(bucket) },
+    props: { bucket, buckets, posts: posts.filter((post) => post.data.bucket === bucket) },
+  }));
+}
+
+interface Props {
+  bucket: Bucket;
+  buckets: Bucket[];
+  posts: Awaited<ReturnType<typeof getPosts>>;
+}
+
+const { bucket, buckets, posts } = Astro.props;
+---
+
+<Base title={`${bucket} · Field Notes`} description={`Field Notes on ${bucket.toLowerCase()}.`}>
+  <div class="wrap">
+    <header class="intro">
+      <Ornament class="intro-ornament" />
+      <p class="eyebrow">Field Notes</p>
+      <h1>{bucket}</h1>
+    </header>
+    <BucketFilter buckets={buckets} current={bucket} />
+    <PostGrid posts={posts} />
+  </div>
+</Base>
+
+<style>
+  .intro { max-width: var(--measure); margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem) 0 clamp(2rem, 5vw, 3rem); text-align: center; }
+  .intro :global(.intro-ornament) { margin: 0 auto 1.25rem; }
+  .intro h1 { font-style: italic; font-weight: 300; }
+</style>
