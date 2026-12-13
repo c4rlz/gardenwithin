@@ -1,0 +1,49 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<!--
+  A small three-icon ornament: the header's outline blossom, the fine-line sprig (Sprig.astro) and the
+  moon card's crescent, side by side. The sprig and crescent are scaled down from their own drawings,
+  so their strokes are kept at 1px with non-scaling-stroke.
+-->
+<svg class:list={['ornament-trio', className]} viewBox="0 0 96 24" width="96" height="24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
+  <g transform="translate(-48 0)">
+    <circle cx="60" cy="6.5" r="3" />
+    <circle cx="65.23" cy="10.3" r="3" />
+    <circle cx="63.23" cy="16.45" r="3" />
+    <circle cx="56.77" cy="16.45" r="3" />
+    <circle cx="54.77" cy="10.3" r="3" />
+    <circle cx="60" cy="12" r="1" fill="currentColor" stroke="none" />
+  </g>
+  <g transform="translate(40 0) scale(0.16)">
+    <path d="M8 146 C20 110 30 90 52 70 S78 40 82 27" vector-effect="non-scaling-stroke" />
+    <path d="M26 102 C28 86 34 72 40 63" vector-effect="non-scaling-stroke" />
+    <path d="M15 128 q14 -4 20 -14 q-14 2 -20 14 z" vector-effect="non-scaling-stroke" />
+    <path d="M46 74 q16 2 24 -6 q-14 -4 -24 6 z" vector-effect="non-scaling-stroke" />
+    <path d="M74 46 q-12 -6 -14 -18 q10 6 14 18 z" vector-effect="non-scaling-stroke" />
+    <circle cx="82" cy="15" r="4" vector-effect="non-scaling-stroke" />
+    <circle cx="88.66" cy="19.84" r="4" vector-effect="non-scaling-stroke" />
+    <circle cx="86.11" cy="27.66" r="4" vector-effect="non-scaling-stroke" />
+    <circle cx="77.89" cy="27.66" r="4" vector-effect="non-scaling-stroke" />
+    <circle cx="75.34" cy="19.84" r="4" vector-effect="non-scaling-stroke" />
+    <circle cx="82" cy="22" r="1.2" fill="currentColor" stroke="none" />
+    <circle cx="40" cy="52.5" r="3" vector-effect="non-scaling-stroke" />
+    <circle cx="45.23" cy="56.3" r="3" vector-effect="non-scaling-stroke" />
+    <circle cx="43.23" cy="62.45" r="3" vector-effect="non-scaling-stroke" />
+    <circle cx="36.77" cy="62.45" r="3" vector-effect="non-scaling-stroke" />
+    <circle cx="34.77" cy="56.3" r="3" vector-effect="non-scaling-stroke" />
+    <circle cx="40" cy="58" r="1" fill="currentColor" stroke="none" />
+  </g>
+  <g transform="translate(72 0) scale(0.75)">
+    <path d="M20 4 A12 12 0 1 0 28 22 A10 10 0 0 1 20 4 z" vector-effect="non-scaling-stroke" />
+  </g>
+</svg>
+
+<style>
+  .ornament-trio { display: block; color: var(--deco); }
+</style>

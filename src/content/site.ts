@@ -96,6 +96,11 @@ export const site = {
     },
   },
 
+  notFound: {
+    title: 'This path is overgrown.',
+    body: 'The page you were looking for isn’t here, but there’s plenty growing elsewhere.',
+  },
+
   contact: {
     title: 'I would love to hear from you ♡',
     // Web3Forms access key (web3forms.com): messages are emailed to the address it was made with. Safe to be public.
