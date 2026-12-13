@@ -29,6 +29,8 @@ export const site = {
       lede: 'Where we are in the turning of the year.',
       moon: { label: 'The moon' },
       year: { label: 'The astrological year' },
+      wheel: { label: 'The wheel of the year' },
+      chinese: { label: 'The Chinese year' },
     },
     notes: {
       title: 'Field Notes',

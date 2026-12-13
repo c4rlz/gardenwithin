@@ -56,8 +56,9 @@ Every post ends with the handwritten "Xo, C" automatically; no need to add it.
 | `src/pages/` | One file per page; `blog/[slug].astro` renders posts, `blog/page/[page].astro` the list pages after the first |
 | `src/lib/posts.ts` | Post helpers: sorting, Field Notes per page (`PAGE_SIZE`), card photo sizes |
 | `src/lib/sky.ts` | Moon, sign and season maths, copied from the Garden Within app (keep it identical) |
-| `src/lib/sky-table.ts` | Builds two years of sky (moon phase and sign per day, full and new moons, sun sign changes) at build time |
+| `src/lib/sky-table.ts` | Builds two years of sky (moon phase and sign per day, full and new moons, sun sign changes, wheel of the year festivals) at build time |
 | `src/lib/today.ts` | Looks up the reader's day in that table and words the "Today in the garden" cards; runs in the browser |
+| `src/lib/lunar-new-year.ts` | Lunar New Year dates with their element and animal, 2026–2035. Extend it before 2035: a test fails once it covers less than three years ahead, and the Chinese year card hides when it runs out |
 | `src/styles/global.css` | Midnight rose palette (light and dark) and fonts, buttons, photo fade-in, page transitions |
 | `src/assets/` | Photos used on pages |
 | `public/_redirects` | Old Squarespace URLs that moved (post URLs didn't) |
