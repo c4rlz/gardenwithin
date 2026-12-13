@@ -16,7 +16,12 @@ const { tools } = site;
       <h2>{tools.why.title}</h2>
       <p>{tools.why.body}</p>
     </div>
-    <Image src={photo} alt="" widths={[600, 1200]} width={1200} quality={70} sizes="(min-width: 52rem) 40vw, 90vw" class="photo arch" />
+    <div class="tools-art">
+      <div class="tint arch tools-photo">
+        <Image src={photo} alt="" widths={[600, 1200]} width={1200} quality={70} sizes="(min-width: 52rem) 40vw, 90vw" class="photo tools-img" />
+      </div>
+      <span class="arch-frame" aria-hidden="true"></span>
+    </div>
   </section>
 
   <div class="band">
@@ -26,7 +31,7 @@ const { tools } = site;
         alt="The Garden Within template in Notion, with Daily Seeds, Weekly Roots and Blossoms"
         widths={[600, 1200]} width={1200} quality={70}
         sizes="(min-width: 52rem) 50vw, 90vw"
-        class="photo screenshot"
+        class="photo soft-frame"
       />
       <div>
         <h2>{tools.template.title}</h2>
@@ -46,8 +51,12 @@ const { tools } = site;
 <style>
   .split { display: grid; gap: 2.5rem 5rem; align-items: center; }
   .split:first-child { padding: clamp(1rem, 3vw, 2.5rem) var(--gutter) clamp(3rem, 8vw, 6rem); }
+  .split h1 { font-style: italic; font-weight: 300; }
   .split h2:first-child { margin-top: 0; }
-  .screenshot { box-shadow: 0 1px 2px color-mix(in srgb, var(--footer-bg) 6%, transparent), 0 12px 32px -8px color-mix(in srgb, var(--footer-bg) 18%, transparent); }
+  /* The margin leaves room for the frame (20px out), so it doesn't run off a phone screen. */
+  .tools-art { position: relative; margin: 20px; }
+  .tools-photo { aspect-ratio: 4 / 5; max-height: 40rem; }
+  .tools-img { height: 100%; }
   .parts { list-style: none; padding: 0; margin: 0 0 2rem; }
   .parts li { padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
   .parts li:first-child { border-top: 1px solid var(--rule); }

@@ -13,25 +13,28 @@ const { bookingUrl } = workWithMe.call;
     {workWithMe.body.map((p) => <p>{p}</p>)}
   </section>
 
-  <section class="section wrap" id="book">
-    <div class="prose call">
-      <h2>{workWithMe.call.title}</h2>
-      <p>{workWithMe.call.body}</p>
-    </div>
-    {
-      bookingUrl ? (
-        <iframe class="booking" src={`${bookingUrl}?embed=true&layout=month_view`} title="Book a free 15-minute call" loading="lazy" />
-      ) : (
-        <p class="prose">
-          <a class="button" href="/contact">Get in touch to book</a>
-        </p>
-      )
-    }
-  </section>
+  <div class="band">
+    <section class="section wrap" id="book">
+      <div class="prose call">
+        <h2>{workWithMe.call.title}</h2>
+        <p>{workWithMe.call.body}</p>
+      </div>
+      {
+        bookingUrl ? (
+          <iframe class="booking soft-frame" src={`${bookingUrl}?embed=true&layout=month_view`} title="Book a free 15-minute call" loading="lazy" />
+        ) : (
+          <p class="prose">
+            <a class="button" href="/contact">Get in touch to book</a>
+          </p>
+        )
+      }
+    </section>
+  </div>
 </Base>
 
 <style>
   .head { padding-top: clamp(1rem, 3vw, 2.5rem); }
+  .head h1 { font-style: italic; font-weight: 300; }
   .call h2 { margin-top: 0; }
-  .booking { display: block; width: 100%; height: 44rem; border: 0; border-radius: var(--radius); background: var(--surface); }
+  .booking { display: block; width: 100%; height: 44rem; background: var(--surface); }
 </style>
