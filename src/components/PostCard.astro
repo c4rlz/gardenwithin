@@ -15,7 +15,7 @@ const tiny = await getImage({ src: cover, width: 24, height: 30, fit: 'cover', f
 ---
 
 <article class="card" style={`--i: ${Math.min(index, 8)}`}>
-  <a href={`/blog/${post.id}`} class="cover tint arch" tabindex="-1" aria-hidden="true" style={`view-transition-name: ${coverTransitionName(post.id)}; --tiny: url("${tiny.src}")`}>
+  <a href={`/blog/${post.id}`} class="cover tint rounded" tabindex="-1" aria-hidden="true" style={`view-transition-name: ${coverTransitionName(post.id)}; --tiny: url("${tiny.src}")`}>
     <Image src={cover} alt={coverAlt} {...cardImage} class="photo" />
   </a>
   <p class="eyebrow">{bucket && <span class="bucket">{bucket}</span>}<time datetime={date.toISOString()}>{formatDate(date)}</time></p>
@@ -34,8 +34,7 @@ const tiny = await getImage({ src: cover, width: 24, height: 30, fit: 'cover', f
     display: block;
     margin-bottom: 1.25rem;
     overflow: hidden;
-    --arch-top: 180px;
-    --arch-bottom: 16px;
+    --round: 18px;
     background: var(--surface);
     view-transition-class: post-cover;
   }
@@ -49,7 +48,7 @@ const tiny = await getImage({ src: cover, width: 24, height: 30, fit: 'cover', f
   }
   .cover :global(img) {
     position: relative;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
     background: none;
     transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.6, 0.2, 1);
   }
