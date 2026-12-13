@@ -4,7 +4,7 @@
 export const site = {
   name: 'The Garden Within',
   description:
-    'Field notes on living slower, in rhythm with my inner seasons, and in conversation with my body.',
+    'Tending the magic within: field notes, tools and sessions with Carly for women ready to trust their own wisdom and live by their cycles.',
   instagram: 'https://instagram.com/tend.gardenwithin',
   // The K'ómoks First Nation's recommended wording, in the first person.
   landAcknowledgement:
@@ -19,12 +19,12 @@ export const site = {
   ],
 
   home: {
-    title: 'Attuning to my own inner seasons.',
-    lede: 'I’m learning how to move with the energy of my seasons instead of expecting myself to bloom all year long.',
+    title: 'Tending the magic within',
+    lede: 'For the women who are tired of looking outside of themselves for answers.',
     intro: [
-      'Like many people, I have learned to live inside systems that reward urgency, productivity, and constant forward motion — often at the expense of rest, embodiment, creativity, and genuine connection to ourselves.',
-      'But lately, my body has been getting louder, asking for a different rhythm than the one I’ve been taught to value.',
-      'This space is a collection of field notes from that unfolding.',
+      'Society taught us women to be good. Agreeable, productive, easy to be around. A little smaller than we really are. We get to where we think we “should” be. Then the light goes dim, and none of the answers out there fit.',
+      'Tending is how we come back to our power. We live by our cycles, not the calendar. We honour the bright seasons and the slow ones. We embrace the goddess within and we move from inner knowing. Some days that’s a cacao ceremony. Some days it’s a nap.',
+      'Here you’ll find field notes from my own tending, tools for yours, and ways we can work together.',
     ],
     // The cards' titles and lines come from the sky on the reader's day (src/lib/today.ts).
     today: {
@@ -40,32 +40,31 @@ export const site = {
     notes: {
       title: 'Field Notes',
       body: [
-        'I’m sharing observations I’ve gathered while learning how to live more intentionally and in rhythm with my inner seasons.',
-        'This space is an exploration of living slower and more sustainably, in a way that honours all the different parts of myself.',
+        'Honest notes on honouring the goddess within, one cycle at a time: what I’m noticing, what I’m letting go of, and what’s starting to bloom.',
       ],
     },
     about: {
       title: 'Honouring the creature within',
       body: [
-        'By day, I work in tech as a software developer. Over time, it became increasingly apparent how disconnected I had become from my own rhythms beneath the pressure of modern life.',
-        'A lot of my life has been shaped by systems that taught me how to perform, produce, and keep pushing — even when my body was asking for something different.',
-        'Lately, I’ve been exploring what it means to live differently. Living in conversation with my body instead of constantly overriding it.',
-        'This space is where I’m collecting reflections, experiments, questions, and field notes from that unfolding.',
-        'My hope is that this space encourages others to slow down, listen to themselves more deeply, and build lives that feel nourishing, rooted, and true to who they are.',
+        'I’m Carly. The people closest to me would call me an independent thinker with insatiable curiosity and a quirky sense of humour. The people I’ve worked with in the corporate world get a much more toned-down version. My life outside work feels like me. What I’ve done for money asks me to be someone else, and that takes the magic out of my days.',
+        'I’ve always seen things differently than the people around me. Inside, I often felt like some sort of alien because of it, but I know that when I share my thoughts with a trusted person it tends to lead to a fruitful discussion.',
+        'To be seen as credible, I’ve learned to hide my full self. I performed, produced and pushed past what my body was asking for. The wild, whimsical, magical parts of me stayed tucked away whenever it counted. And over time, that disconnect took a real toll on my nervous system.',
+        'Now I’m honouring my full self, and looking for tech work that fits around who I am. I live with my cycle, the moon and the turning year. I lean on ritual, Reiki, yoga, women’s circles and a lot of journaling. It all comes down to three steps: hear your own wisdom, understand it, live by it.',
+        'My hope is that something here helps you trust yours.',
       ],
     },
   },
 
   tools: {
     title: 'Tools for tending your inner landscape',
-    lede: 'Gentle tools for reflection, intentional growth, and living in conversation with yourself.',
+    lede: 'Simple practices for hearing your own wisdom, and actually living by it.',
     why: {
       title: 'Why I made it',
       body: 'I wanted something that helped me pay attention to my life without turning my life into another thing to optimize. The Garden Within grew out of a practice I’ve used and refined in my own life.',
     },
     template: {
       title: 'The Garden Within',
-      tagline: 'A system for tending your life.',
+      tagline: 'A practice for tending your life.',
       parts: [
         '🌱 Daily Seeds — Notice what matters',
         '🌿 Weekly Roots — Reflect on what is taking root',
@@ -77,8 +76,7 @@ export const site = {
     more: {
       title: 'More is growing',
       body: [
-        'A small collection of practices, reflection tools and creative resources will live here over time.',
-        'This space will grow slowly.',
+        'Moon, cycle and seasonal worksheets, small rituals and other tools will be planted here as they’re ready.',
       ],
     },
   },
@@ -86,10 +84,11 @@ export const site = {
   // New page for launch. [Bracketed] text is placeholder for Carly to replace.
   workWithMe: {
     title: 'Work with me',
-    lede: 'For people in a season of change who are ready to stop overriding themselves, and to build days that feel rooted, spacious, and true.',
+    lede: 'For women ready to trust their own wisdom and build a life that feels like theirs.',
     body: [
-      'Each session begins by slowing down and noticing what’s alive for you right now. From there, we gently untangle what you’re carrying and find one small, doable step for the season you’re in. Between sessions, you’ll have simple practices and tools, shaped around who you are and what you need. No giant plan for reinventing your life. Just steady tending, one step at a time.',
-      'This is a good fit if you’re a dreamer who struggles to bring your ideas down to Earth, if you’re moving through a layoff, burnout or a big transition, or if you’ve spent years pushing past what your body is asking for. It isn’t therapy or medical care, and it isn’t a productivity program. If you’re looking for a quick fix or someone to keep you hustling, I’m probably not your person.',
+      'Each session starts by slowing down and noticing what’s alive in you. Then we untangle what you’re carrying. What’s truly yours, and what were you handed? Together we find one small, doable step for the season you’re in. Between sessions, you’ll have simple practices shaped around you and your cycle. No giant plan to reinvent your life. Just steady tending, one step at a time.',
+      'This is for you if you’ve always felt you had to hide parts of yourself to be taken seriously. If you’ve spent years being who everyone needed. If you’ve read every book and still feel the answers are out there somewhere. If you’re a dreamer who struggles to bring ideas down to Earth. Or if a layoff, burnout or big change has cracked things open.',
+      'This isn’t therapy or medical care, and it isn’t a productivity program. If you’re looking for a quick fix or someone to keep you hustling, I’m probably not your person.',
     ],
     // What I offer, shown as cards with illustrated icons. `soon` shows "Coming soon" and links to Contact.
     offerings: {
@@ -98,25 +97,25 @@ export const site = {
         {
           icon: 'sessions',
           title: '1:1 tending sessions',
-          body: 'One-to-one sessions to slow down, gently untangle what you’re carrying, and find one small, doable step for the season you’re in.',
+          body: 'One-to-one time to untangle what you’re carrying and hear your own wisdom. Then we find one small step for the season you’re in.',
           soon: false,
         },
         {
           icon: 'reiki',
           title: 'Reiki',
-          body: 'Usui and Holy Fire Reiki: a quiet hour to rest, soften and let your body settle.',
+          body: 'Usui and Holy Fire Reiki. An hour to rest, clear what isn’t yours, and come home to yourself.',
           soon: false,
         },
         {
           icon: 'circles',
           title: 'Women’s circles',
-          body: 'Seasonal gatherings to slow down together, share what’s stirring, and remember you’re not alone.',
+          body: 'Gatherings on the new and full moon. We slow down, share what’s stirring, and meet the wild woman in each of us.',
           soon: true,
         },
         {
           icon: 'yoga',
           title: 'Yoga',
-          body: 'Gentle, cyclical yoga that follows your energy, once my teacher training is complete.',
+          body: 'Cyclical yoga that moves with your energy, not against it. Classes begin once my teacher training is complete.',
           soon: true,
         },
       ],
@@ -136,6 +135,7 @@ export const site = {
 
   contact: {
     title: 'I would love to hear from you ♡',
+    lede: 'Booking a free call, asking about Reiki, or just saying hi? Write me a note and I’ll get back to you soon.',
     // Web3Forms access key (web3forms.com): messages are emailed to the address it was made with. Safe to be public.
     formKey: '7b9a867f-dcad-4c99-b803-1e0a76e5742f',
     thanks: {
