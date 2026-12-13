@@ -122,6 +122,7 @@ const themeScript = `(() => {
         <a href={site.instagram}>Instagram</a>
         <a href="/contact">Contact</a>
       </p>
+      <p class="land">{site.landAcknowledgement}</p>
       <p class="copyright">© {new Date().getFullYear()} {site.name}</p>
     </footer>
   </body>
@@ -235,6 +236,14 @@ const themeScript = `(() => {
     text-align: center;
   }
   .site-footer p { margin: 0; }
+  .land {
+    max-width: 34rem;
+    margin: 0.5rem auto 0;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-wrap: balance;
+  }
   .footer-brand { font-family: var(--font-display); font-style: italic; font-size: 1.75rem; }
   .footer-links {
     display: flex;
