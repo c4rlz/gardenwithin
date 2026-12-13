@@ -1,0 +1,23 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<!-- Five fine-line moons waxing from new to full: empty, crescent, half, gibbous, full. -->
+<svg class:list={['moons', className]} viewBox="0 0 80 12" width="80" height="12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
+  <circle cx="8" cy="6" r="4.5" />
+  <circle cx="24" cy="6" r="4.5" />
+  <path d="M24 1.5 A4.5 4.5 0 0 1 24 10.5 A2.5 4.5 0 0 0 24 1.5 z" fill="currentColor" stroke="none" />
+  <circle cx="40" cy="6" r="4.5" />
+  <path d="M40 1.5 A4.5 4.5 0 0 1 40 10.5 z" fill="currentColor" stroke="none" />
+  <circle cx="56" cy="6" r="4.5" />
+  <path d="M56 1.5 A4.5 4.5 0 0 1 56 10.5 A2.5 4.5 0 0 1 56 1.5 z" fill="currentColor" stroke="none" />
+  <circle cx="72" cy="6" r="4.5" fill="currentColor" />
+</svg>
+
+<style>
+  .moons { display: block; color: var(--deco); }
+</style>
