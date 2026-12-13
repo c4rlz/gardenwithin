@@ -54,6 +54,12 @@ content:
         label: A question to sit with
         description: Optional. Shown at the end of the post with a button to share it.
         type: string
+      - name: bucket
+        label: Bucket
+        description: Optional. The same buckets as on Instagram and in the Garden Within app.
+        type: select
+        options:
+          values: ["Cycles & nature", "Unlearning", "Everyday magic", "Belonging"]
       - name: draft
         label: Draft (hidden from the site)
         type: boolean
