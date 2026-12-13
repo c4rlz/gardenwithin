@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 }
 
 const { post, newer, older } = Astro.props;
-const { title, date, description, cover, coverAlt, question } = post.data;
+const { title, date, description, cover, coverAlt, question, bucket } = post.data;
 const { Content } = await render(post);
 const ogImage = await getImage({ src: cover, width: 1200, format: 'jpg', quality: 70 });
 
@@ -32,7 +32,7 @@ const postUrl = new URL(`/blog/${post.id}`, Astro.site).href;
 <Base title={title} description={description} image={ogImage.src} published={date}>
   <article>
     <header class="prose head">
-      <p class="eyebrow"><time datetime={date.toISOString()}>{formatDate(date)}</time></p>
+      <p class="eyebrow">{bucket && <span class="bucket">{bucket}</span>}<time datetime={date.toISOString()}>{formatDate(date)}</time></p>
       <h1>{title}</h1>
       <MoonPhases class="head-moons" />
     </header>
