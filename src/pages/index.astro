@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PostGrid from '../components/PostGrid.astro';
+import Sprig from '../components/Sprig.astro';
 import { site } from '../content/site';
 import { getPosts } from '../lib/posts';
 import hero from '../assets/home-hero.jpg';
@@ -17,9 +18,23 @@ const latest = (await getPosts()).slice(0, 2);
       <h1>{home.title}</h1>
       <p class="lede">{home.lede}</p>
       {home.intro.map((p) => <p>{p}</p>)}
-      <a class="button" href="/blog">Read the Field Notes</a>
+      <div class="actions">
+        <a class="button" href="/blog">Read the Field Notes</a>
+        <a class="button secondary" href="#about">Meet Carly</a>
+      </div>
     </div>
-    <Image src={hero} alt="" widths={[600, 1200]} width={1200} quality={70} sizes="(min-width: 52rem) 50vw, 90vw" class="photo arch hero-img" loading="eager" />
+    <div class="hero-art">
+      <div class="tint arch hero-photo">
+        <Image src={hero} alt="" widths={[600, 1200]} width={1200} quality={70} sizes="(min-width: 52rem) 50vw, 90vw" class="photo hero-img" loading="eager" />
+      </div>
+      <span class="arch-frame" aria-hidden="true"></span>
+      <Sprig class="hero-sprig" />
+      <span class="firefly" aria-hidden="true" style="--x: -5%; --y: 34%; --d: 0s"></span>
+      <span class="firefly" aria-hidden="true" style="--x: 12%; --y: 6%; --d: -1.2s"></span>
+      <span class="firefly" aria-hidden="true" style="--x: 60%; --y: -3%; --d: -2.6s"></span>
+      <span class="firefly" aria-hidden="true" style="--x: 104%; --y: 22%; --d: -3.4s"></span>
+      <span class="firefly" aria-hidden="true" style="--x: 98%; --y: 70%; --d: -0.7s"></span>
+    </div>
   </section>
 
   <div class="band">
@@ -34,7 +49,7 @@ const latest = (await getPosts()).slice(0, 2);
     </section>
   </div>
 
-  <section class="section wrap split about">
+  <section class="section wrap split about" id="about">
     <Image src={about} alt="" widths={[600, 1200]} width={1200} quality={70} sizes="(min-width: 52rem) 40vw, 90vw" class="photo" />
     <div>
       <h2>{home.about.title}</h2>
@@ -48,7 +63,33 @@ const latest = (await getPosts()).slice(0, 2);
   .split { display: grid; gap: 2.5rem 4rem; align-items: center; }
   .split h1, .split h2 { margin-top: 0; }
   .hero { padding-top: clamp(1rem, 3vw, 2.5rem); }
-  .hero-img { aspect-ratio: 4 / 5; max-height: 40rem; }
+  .hero h1 { font-style: italic; font-weight: 300; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
+  /* The margin leaves room for the frame (20px out) and the sprig, so neither runs off a phone screen. */
+  .hero-art { position: relative; margin: 20px; }
+  .hero-photo { aspect-ratio: 4 / 5; max-height: 40rem; }
+  .hero-img { height: 100%; }
+  .hero-art :global(.hero-sprig) { position: absolute; left: -14px; bottom: -18px; z-index: 2; width: clamp(80px, 22vw, 120px); height: auto; }
+  /* Fireflies glow around the arch in dark mode only. */
+  .firefly {
+    display: none;
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #f7d9cf;
+    box-shadow: 0 0 6px 2px rgba(247, 217, 207, 0.6), 0 0 14px 4px rgba(247, 217, 207, 0.25);
+    pointer-events: none;
+    animation: glow 5s ease-in-out infinite;
+    animation-delay: var(--d);
+  }
+  :global(:root[data-theme='dark']) .firefly { display: block; }
+  @keyframes glow { 50% { opacity: 0.3; } }
+  @media (prefers-reduced-motion: reduce) {
+    .firefly { animation: none; }
+  }
   .notes-intro { max-width: 26rem; }
   @media (min-width: 52rem) {
     .hero { grid-template-columns: 1fr 1fr; }
