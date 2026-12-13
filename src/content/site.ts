@@ -5,7 +5,7 @@ export const site = {
   name: 'The Garden Within',
   description:
     'Field notes on living slower, in rhythm with my inner seasons, and in conversation with my body.',
-  instagram: 'https://instagram.com/tend.the.garden.within',
+  instagram: 'https://instagram.com/tend.gardenwithin',
   // The K'ómoks First Nation's recommended wording, in the first person.
   landAcknowledgement:
     'I respectfully acknowledge that I live, write and work on the Unceded Traditional Territory of the K’ómoks First Nation, the traditional keepers of this land.',
