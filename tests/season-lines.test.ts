@@ -19,8 +19,9 @@ describe('seasonLinesSchema', () => {
     expect(seasonLinesSchema.safeParse([{ year: 2026.5, season: 'Libra', line: 'x' }]).success).toBe(false);
   });
 
-  test('the starter file is an empty list', () => {
-    expect(seasonLinesSchema.parse(starter)).toEqual([]);
+  // The lines are edited in Pages CMS, so check the file is valid rather than what it says.
+  test('the season lines file is valid', () => {
+    expect(() => seasonLinesSchema.parse(starter)).not.toThrow();
   });
 
   test('the Season select in .pages.yml offers every season', () => {
