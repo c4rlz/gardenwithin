@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { z } from 'astro/zod';
-import { postSchema } from '../src/lib/post-schema';
+import { BUCKETS, postSchema } from '../src/lib/post-schema';
 
 // A stand-in for Astro's image() helper: covers are just paths here.
 const schema = postSchema(() => z.string());
@@ -26,6 +26,26 @@ describe('postSchema (the Field Notes frontmatter)', () => {
 
   test('a question that is not text is rejected', () => {
     expect(schema.safeParse(post({ question: 42 })).success).toBe(false);
+  });
+
+  test('each of the four buckets is accepted and kept', () => {
+    for (const bucket of BUCKETS) {
+      const result = schema.safeParse(post({ bucket }));
+      expect(result.success).toBe(true);
+      expect(result.data?.bucket).toBe(bucket);
+    }
+  });
+
+  test('any other bucket is rejected', () => {
+    for (const bucket of ['Nature', 'cycles & nature', 'Cycles and nature', 42]) {
+      expect(schema.safeParse(post({ bucket })).success).toBe(false);
+    }
+  });
+
+  test('a post without a bucket, or with one cleared in Pages CMS, has no bucket', () => {
+    expect(schema.parse(post()).bucket).toBeUndefined();
+    expect(schema.parse(post({ bucket: '' })).bucket).toBeUndefined();
+    expect(schema.parse(post({ bucket: null })).bucket).toBeUndefined();
   });
 
   test('the other fields behave as before', () => {
