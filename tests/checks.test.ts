@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { findLinkProblems, findPostProblems, findSeasonLineProblems } from '../scripts/lib/checks.mjs';
+import { findLinkProblems, findPostProblems, findSeasonLineProblems, findSlugYearProblems } from '../scripts/lib/checks.mjs';
 
 const post = (frontmatter: string, body = 'Some writing.') => `---\n${frontmatter}\n---\n\n${body}\n`;
 const photos = (...names: string[]) => (name: string) => names.includes(name);
@@ -41,6 +41,20 @@ describe('findPostProblems (runs before the build)', () => {
 
   test('lets a draft have no writing yet', () => {
     expect(findPostProblems([{ file: 'soon.md', text: post('title: "Soon"\ndraft: true', '') }], photos())).toEqual([]);
+  });
+});
+
+describe('findSlugYearProblems (runs before the build)', () => {
+  test('flags a post named like a year, drafts too, since /blog/<year> is that year’s page', () => {
+    // 2025.md stands in for a draft: the check reads filenames only, so drafts are covered.
+    expect(findSlugYearProblems(['2026.md', 'grief.md', '2025.md'])).toEqual([
+      '2026.md has the same address as the 2026 Field Notes page (/blog/2026); rename it',
+      '2025.md has the same address as the 2025 Field Notes page (/blog/2025); rename it',
+    ]);
+  });
+
+  test('lets other names through, even with a year or digits in them', () => {
+    expect(findSlugYearProblems(['grief.md', '2026-in-review.md', '123.md'])).toEqual([]);
   });
 });
 

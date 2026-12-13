@@ -1,0 +1,16 @@
+---
+import FieldNotesPage from '../../components/FieldNotesPage.astro';
+import { getPosts } from '../../lib/posts';
+import { postYears } from '../../lib/seasons';
+
+// One scrapbook page per year that has posts, the newest too (the same page as /blog).
+// A post named like a year would take the same address; scripts/check-posts.mjs stops that.
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return postYears(posts).map((year) => ({ params: { year: String(year) }, props: { year } }));
+}
+
+const { year } = Astro.props;
+---
+
+<FieldNotesPage year={year} />

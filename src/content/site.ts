@@ -65,6 +65,9 @@ export const site = {
     empty: 'nothing pressed here yet…',
     follow: 'Follow on Instagram',
     began: 'this is where the garden began',
+    // aria-labels for the year tabs and the "turn the page" links between years.
+    years: 'Field Notes by year',
+    turnPage: 'Other years of Field Notes',
     // The search field under the intro (src/components/FieldNotesSearch.astro).
     search: {
       label: 'Search the field notes',
