@@ -182,7 +182,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5em 0; }
   ::view-transition-group(*) { animation: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
-/* An oval arch: tall rounded top, softly rounded bottom. Pages can set --arch-top and
+/* An oval arch: tall rounded top, softly rounded bottom. Only the home hero uses it, as the one
+   doorway into the garden; everything else is .rounded. Pages can set --arch-top and
    --arch-bottom for other sizes. Horizontal radii are 50% rather than 999px, because oversized
    radii make the browser shrink every corner in proportion, flattening the top. */
 .arch {
@@ -194,6 +195,16 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5em 0; }
   inset: -20px;
   border: 1px solid var(--deco);
   border-radius: 50% 50% 50% 50% / calc(var(--arch-top, 270px) + 20px) calc(var(--arch-top, 270px) + 20px) calc(var(--arch-bottom, 24px) + 20px) calc(var(--arch-bottom, 24px) + 20px);
+  pointer-events: none;
+}
+/* Softly rounded corners: the shape for every photo and card except the home hero. Pages can set
+   --round. .rounded-frame is the thin outline 20px outside, inside a positioned wrapper. */
+.rounded { border-radius: var(--round, 20px); }
+.rounded-frame {
+  position: absolute;
+  inset: -20px;
+  border: 1px solid var(--deco);
+  border-radius: calc(var(--round, 20px) + 20px);
   pointer-events: none;
 }
 /* A softly rounded thin outline, for screenshots and embeds. */
