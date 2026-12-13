@@ -3,7 +3,7 @@
 ## Context
 Builds on ticket 01's colours and toggle. The header gets a fine-line blossom ornament and an italic
 wordmark. The handwritten "Xo, C" image is replaced by "love, carly" in Pinyon Script, matching the
-sign-off on Instagram (@tend.the.garden.within).
+sign-off on Instagram (@tend.gardenwithin).
 
 ## Acceptance criteria
 - Header, centred, top to bottom:
@@ -18,7 +18,7 @@ sign-off on Instagram (@tend.the.garden.within).
 - The home page's about section and every Field Note end with "love, carly" in Pinyon Script
   (from @fontsource/pinyon-script), about 52px, --link colour. This replaces src/assets/home-signoff.png
   in both places.
-- `site.instagram` in src/content/site.ts is https://instagram.com/tend.the.garden.within.
+- `site.instagram` in src/content/site.ts is https://instagram.com/tend.gardenwithin.
 - Nav links stay at least 44px tall, and the header wraps cleanly at phone width (390px) without
   the toggle overlapping the wordmark.
 
