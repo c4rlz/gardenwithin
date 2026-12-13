@@ -1,5 +1,7 @@
 // How Field Notes refer to their photos, shared by tidy-photos.mjs and the pre-build checks.
 
+import sharp from 'sharp';
+
 export const REF_PREFIX = '../../assets/blog/'; // how posts refer to photos (see .pages.yml)
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
@@ -45,4 +47,20 @@ export function renamePostPhotos(file, text, { exists, usage = new Map() }) {
 function extension(name) {
   const dot = name.lastIndexOf('.');
   return dot === -1 ? '' : name.slice(dot).toLowerCase();
+}
+
+export const MAX_EDGE = 2400;
+
+/**
+ * Shrinks a photo to MAX_EDGE px on the long side and strips its metadata (including where it was taken),
+ * rotating it upright first. Returns null when there's nothing to do: small enough and no metadata left.
+ */
+export async function tidyPhoto(buffer, ext) {
+  const { width = 0, height = 0, exif, xmp, iptc } = await sharp(buffer).metadata();
+  const resized = Math.max(width, height) > MAX_EDGE;
+  if (!resized && !exif && !xmp && !iptc) return null;
+  const image = sharp(buffer).rotate().resize({ width: MAX_EDGE, height: MAX_EDGE, fit: 'inside', withoutEnlargement: true });
+  const output =
+    ext === '.png' ? image.png({ compressionLevel: 9 }) : ext === '.webp' ? image.webp({ quality: 82 }) : image.jpeg({ quality: 82, mozjpeg: true });
+  return { buffer: await output.toBuffer(), resized };
 }

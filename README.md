@@ -39,7 +39,9 @@ draft: true
 Write here. Images: ![alt text](../../assets/blog/another-photo.jpg)
 ```
 
-Full-size photos are fine. After each save, a GitHub Action (`.github/workflows/tidy-photos.yml`) names a post's photos after it (`my-new-note.jpg` for the cover, then `my-new-note-2.jpg`… for photos in the post), updates the post to match, and shrinks originals to 2400px on the long side. If Pages CMS then says the post changed, reload it. To run the same tidy-up locally: `npm run photos`. The build makes the small compressed copies visitors actually download.
+Full-size photos are fine. After each save, a GitHub Action (`.github/workflows/tidy-photos.yml`) names a post's photos after it (`my-new-note.jpg` for the cover, then `my-new-note-2.jpg`… for photos in the post), updates the post to match, shrinks originals to 2400px on the long side, and removes every photo's metadata, including where it was taken. If Pages CMS then says the post changed, reload it. To run the same tidy-up locally: `npm run photos`. The build makes the small compressed copies visitors actually download.
+
+The repo is public and keeps every upload in its history, even after the tidy-up, so strip location **before** uploading. In Lightroom, save an export preset: JPEG, quality 80, long edge 2400px, and under **Metadata**, include **Copyright Only** with **Remove Location Info** and **Remove Person Info** ticked.
 
 To get photos ready before uploading (HEIC, PNG, WebP… → JPEG, upright, 2400px, compressed, location data stripped): `npm run compress -- ~/Downloads/IMG_5118.HEIC ~/Desktop/some-folder`. Copies land in `./compressed`; originals aren't touched. Options: `-o <dir>`, `-m <px>`, `-q <quality>`. Run `npm link` once in this folder to use it from anywhere as `garden-compress`.
 

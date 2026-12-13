@@ -1,20 +1,18 @@
 // Tidies Field Notes photos after they're added in Pages CMS (runs in .github/workflows/tidy-photos.yml):
 //   1. Names each post's photos after the post: <slug>.jpg for the cover, then <slug>-2.jpg, <slug>-3.jpg…
 //      for photos in the post body, in order, and updates the post to match.
-//   2. Shrinks originals larger than MAX_EDGE px on the long side. Already-shrunk photos are left alone,
-//      so running it again changes nothing.
+//   2. Shrinks originals larger than MAX_EDGE px on the long side, and strips every photo's metadata,
+//      including where it was taken. Photos already tidied are left alone, so running it again changes nothing.
 // The site build makes its own small, compressed copies for visitors; this keeps the stored originals sane.
 // Run locally with: npm run photos
 
-import { readdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
+import { readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import sharp from 'sharp';
-import { photoRefs, renamePostPhotos } from './lib/photos.mjs';
+import { MAX_EDGE, photoRefs, renamePostPhotos, tidyPhoto } from './lib/photos.mjs';
 
 const POSTS = 'src/content/blog';
 const PHOTOS = 'src/assets/blog';
-const MAX_EDGE = 2400;
 const RESIZABLE = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 
 const posts = (await readdir(POSTS)).filter((f) => f.endsWith('.md'));
@@ -40,17 +38,13 @@ for (const [from, to] of changes) {
 }
 
 for (const name of await readdir(PHOTOS)) {
-  if (!RESIZABLE.has(path.extname(name).toLowerCase())) continue;
-  const file = path.join(PHOTOS, name);
-  const { width = 0, height = 0, orientation } = await sharp(file).metadata();
-  const longEdge = Math.max(width, height);
-  if (longEdge <= MAX_EDGE) continue;
-  const before = (await stat(file)).size;
-  const image = sharp(file).rotate().resize({ width: MAX_EDGE, height: MAX_EDGE, fit: 'inside' });
   const ext = path.extname(name).toLowerCase();
-  const output =
-    ext === '.png' ? image.png({ compressionLevel: 9 }) : ext === '.webp' ? image.webp({ quality: 82 }) : image.jpeg({ quality: 82, mozjpeg: true });
-  await writeFile(file, await output.toBuffer());
-  const after = (await stat(file)).size;
-  console.log(`resized ${name}: ${longEdge}px → ${MAX_EDGE}px, ${(before / 1e6).toFixed(1)} MB → ${(after / 1e6).toFixed(1)} MB${orientation > 1 ? ' (rotated upright)' : ''}`);
+  if (!RESIZABLE.has(ext)) continue;
+  const file = path.join(PHOTOS, name);
+  const before = await readFile(file);
+  const tidied = await tidyPhoto(before, ext);
+  if (!tidied) continue;
+  await writeFile(file, tidied.buffer);
+  const size = (bytes) => `${(bytes / 1e6).toFixed(1)} MB`;
+  console.log(`${tidied.resized ? `resized ${name} to ${MAX_EDGE}px` : `removed metadata from ${name}`}: ${size(before.length)} → ${size(tidied.buffer.length)}`);
 }

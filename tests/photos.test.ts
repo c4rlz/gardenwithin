@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
-import { photoRefs, renamePostPhotos } from '../scripts/lib/photos.mjs';
+import sharp from 'sharp';
+import { photoRefs, renamePostPhotos, tidyPhoto } from '../scripts/lib/photos.mjs';
 
 const P = '../../assets/blog/';
 
@@ -60,5 +61,36 @@ describe('renamePostPhotos', () => {
     const { text: out } = renamePostPhotos('post.md', text, { exists: only('a.jpg', 'a.jpg.bak.jpg') });
     expect(out).toContain(`${P}post-2.jpg`);
     expect(out).toContain(`cover: ${P}post.jpg`);
+  });
+});
+
+describe('tidyPhoto', () => {
+  const GPS = { IFD3: { GPSLatitudeRef: 'N', GPSLatitude: '49/1 15/1 0/1', GPSLongitudeRef: 'W', GPSLongitude: '123/1 10/1 0/1' } };
+  const photo = (width: number, height: number, exif?: object) => {
+    const image = sharp({ create: { width, height, channels: 3, background: '#a85a7a' } });
+    return (exif ? image.withExif(exif) : image).jpeg().toBuffer();
+  };
+
+  test('strips location and other metadata from a photo that is already small enough', async () => {
+    const result = await tidyPhoto(await photo(2048, 1638, GPS), '.jpg');
+    expect(result).not.toBeNull();
+    expect(result!.resized).toBe(false);
+    const meta = await sharp(result!.buffer).metadata();
+    expect(meta.exif).toBeUndefined();
+    expect([meta.width, meta.height]).toEqual([2048, 1638]);
+  });
+
+  test('shrinks a large photo to 2400px on the long side, without metadata', async () => {
+    const result = await tidyPhoto(await photo(3000, 4000, GPS), '.jpeg');
+    expect(result!.resized).toBe(true);
+    const meta = await sharp(result!.buffer).metadata();
+    expect([meta.width, meta.height]).toEqual([1800, 2400]);
+    expect(meta.exif).toBeUndefined();
+  });
+
+  test('leaves a small photo with no metadata alone, so running it again changes nothing', async () => {
+    expect(await tidyPhoto(await photo(1200, 900), '.jpg')).toBeNull();
+    const once = await tidyPhoto(await photo(2048, 1638, GPS), '.jpg');
+    expect(await tidyPhoto(once!.buffer, '.jpg')).toBeNull();
   });
 });
