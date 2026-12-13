@@ -4,6 +4,8 @@ date: 2026-10-21
 description: This is written for the days when I don't feel so good
 cover: ../../assets/blog/a-love-note-to-myself.jpeg
 draft: false
+question: "What would you want your future self to remember on a hard day?"
+bucket: "Everyday magic"
 ---
 Dear Future Self,
 

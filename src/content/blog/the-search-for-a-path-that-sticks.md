@@ -5,6 +5,8 @@ description: On rejection emails, one-sided conversations, and being proud of my
 cover: ../../assets/blog/the-search-for-a-path-that-sticks.jpeg
 coverAlt: A tree with steps on it
 draft: false
+question: "Where could you ask for help instead of going it alone?"
+bucket: "Belonging"
 ---
 Searching for a new job hasn't been fruitful so far. It's been about two weeks. I've had a few recruiter calls and a few rejection emails. I seem to be having trouble getting past the initial screen. Today I had my first experience of an AI interview, and it turns out that I'm not great at one-sided conversations.
 

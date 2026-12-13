@@ -4,6 +4,8 @@ date: 2026-05-18
 description: "Over the past few years, I have been learning what it means for a body to feel safe enough to bloom."
 cover: ../../assets/blog/honouring-my-cycles.jpg
 coverAlt: ""
+question: "Who are you when you act from the wisdom of your body?"
+bucket: "Cycles & nature"
 ---
 
 #### This has been a long time coming.

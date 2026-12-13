@@ -7,6 +7,8 @@ description: "BC has elected its first Conservative government in nearly a
 cover: ../../assets/blog/choosing-hope-in-a-changing-landscape.jpg
 coverAlt: A pathway through a changing landscape
 draft: false
+question: "How could you tend the community close to you this week?"
+bucket: "Belonging"
 ---
 British Columbia, my home province, just went through an election. We are now leaning Conservative. The last time this happened was in 1928. 
 

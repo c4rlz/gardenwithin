@@ -5,6 +5,8 @@ description: I've done the vision boards and the worksheets. What I hadn't done
   was let the people who know me actually see me.
 cover: ../../assets/blog/attract-dont-chase.jpeg
 draft: false
+question: "Who already knows you, and could you let them see you more?"
+bucket: "Belonging"
 ---
 That saying, "everything happens for a reason". I have always believed it.
 

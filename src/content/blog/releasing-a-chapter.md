@@ -4,6 +4,8 @@ date: 2026-10-05
 description: "A day of release and closure, and the start of a new chapter. I'm focusing on cultivating my ideal days, starting with a weekly routine that follows the moon, my cycle, and the planets."
 cover: ../../assets/blog/releasing-a-chapter.jpeg
 coverAlt: ""
+question: "What have you never done that could take you somewhere new?"
+bucket: "Cycles & nature"
 ---
 
 This morning I officially signed my release papers. Today is a day of release and closure.
