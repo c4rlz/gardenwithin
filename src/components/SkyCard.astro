@@ -1,0 +1,31 @@
+---
+interface Props {
+  label: string;
+  /** The data-sky hook the home page script fills the title and line from. */
+  name: string;
+}
+
+const { label, name } = Astro.props;
+---
+
+<!-- An arched outline card; the title and line start empty and are filled in by the page's script. -->
+<article class="sky-card arch" data-sky={name}>
+  <span class="icon"><slot name="icon" /></span>
+  <p class="eyebrow">{label}</p>
+  <h3 data-sky-title></h3>
+  <p class="line" data-sky-line></p>
+</article>
+
+<style>
+  .sky-card {
+    --arch-top: 150px;
+    --arch-bottom: 16px;
+    border: 1px solid var(--deco);
+    padding: 3.5rem 1.75rem 2.25rem;
+    text-align: center;
+  }
+  .icon { display: block; color: var(--deco); margin-bottom: 1rem; }
+  .icon :global(svg) { display: block; margin: 0 auto; }
+  .sky-card h3 { margin: 0 0 0.4em; font-size: 1.65rem; font-style: italic; }
+  .line { margin: 0; color: var(--muted); }
+</style>
