@@ -2,8 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Ornament from './Ornament.astro';
 import PostGrid from './PostGrid.astro';
+import BucketFilter from './BucketFilter.astro';
 import { site } from '../content/site';
-import { blogPageUrl, getPostPage } from '../lib/posts';
+import { blogPageUrl, getPostPage, getPosts } from '../lib/posts';
+import { bucketsInUse } from '../lib/buckets';
 
 interface Props {
   current: number;
@@ -11,6 +13,8 @@ interface Props {
 
 const { posts, current, last } = await getPostPage(Astro.props.current);
 const pages = Array.from({ length: last }, (_, i) => i + 1);
+// Filter pills for the buckets that have posts; none until posts are tagged in Pages CMS.
+const buckets = bucketsInUse(await getPosts());
 ---
 
 <Base title={current === 1 ? 'Field Notes' : `Field Notes, page ${current}`} description={site.home.notes.body[0]}>
@@ -21,6 +25,7 @@ const pages = Array.from({ length: last }, (_, i) => i + 1);
       <h1>Field Notes</h1>
       {current === 1 && site.home.notes.body.map((p) => <p>{p}</p>)}
     </header>
+    <BucketFilter buckets={buckets} />
     <PostGrid posts={posts} />
     {
       last > 1 && (
