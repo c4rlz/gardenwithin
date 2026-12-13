@@ -31,6 +31,8 @@ export const site = {
       year: { label: 'The astrological year' },
       wheel: { label: 'The wheel of the year' },
       chinese: { label: 'The Chinese year' },
+      // The questions themselves are in src/content/questions.json, edited in Pages CMS.
+      question: { label: 'A question to sit with' },
     },
     notes: {
       title: 'Field Notes',
