@@ -9,16 +9,16 @@ interface Props {
 }
 
 const { post, index = 0 } = Astro.props;
-const { title, date, description, cover, coverAlt } = post.data;
+const { title, date, description, cover, coverAlt, bucket } = post.data;
 // A tiny version of the photo, blurred as a placeholder while the real one loads.
 const tiny = await getImage({ src: cover, width: 24, height: 30, fit: 'cover', format: 'webp', quality: 50 });
 ---
 
 <article class="card" style={`--i: ${Math.min(index, 8)}`}>
-  <a href={`/blog/${post.id}`} class="cover tint" tabindex="-1" aria-hidden="true" style={`view-transition-name: ${coverTransitionName(post.id)}; --tiny: url("${tiny.src}")`}>
+  <a href={`/blog/${post.id}`} class="cover tint arch" tabindex="-1" aria-hidden="true" style={`view-transition-name: ${coverTransitionName(post.id)}; --tiny: url("${tiny.src}")`}>
     <Image src={cover} alt={coverAlt} {...cardImage} class="photo" />
   </a>
-  <p class="eyebrow"><time datetime={date.toISOString()}>{formatDate(date)}</time></p>
+  <p class="eyebrow">{bucket && <span class="bucket">{bucket}</span>}<time datetime={date.toISOString()}>{formatDate(date)}</time></p>
   <h3><a href={`/blog/${post.id}`}>{title}</a></h3>
   <p>{description}</p>
 </article>
@@ -34,7 +34,8 @@ const tiny = await getImage({ src: cover, width: 24, height: 30, fit: 'cover', f
     display: block;
     margin-bottom: 1.25rem;
     overflow: hidden;
-    border-radius: var(--radius);
+    --arch-top: 180px;
+    --arch-bottom: 16px;
     background: var(--surface);
     view-transition-class: post-cover;
   }

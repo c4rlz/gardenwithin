@@ -4,6 +4,9 @@ import { z } from 'astro/zod';
 // so the tests can load it. Fields Pages CMS saves as empty count as not set.
 export const emptyToUndefined = (value: unknown) => (value === '' || value === null ? undefined : value);
 
+/** The four buckets, shared with Instagram and the Garden Within app. Keep in step with the Bucket select in .pages.yml. */
+export const BUCKETS = ['Cycles & nature', 'Unlearning', 'Everyday magic', 'Belonging'] as const;
+
 /** `image` is Astro's image() helper from the collection's schema context. */
 export const postSchema = <T extends z.ZodType>(image: () => T) =>
   z.object({
@@ -14,4 +17,5 @@ export const postSchema = <T extends z.ZodType>(image: () => T) =>
     coverAlt: z.string().default(''),
     draft: z.boolean().default(false),
     question: z.preprocess(emptyToUndefined, z.string().trim().optional()),
+    bucket: z.preprocess(emptyToUndefined, z.enum(BUCKETS).optional()),
   });
