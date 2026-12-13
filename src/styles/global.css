@@ -1,19 +1,19 @@
-/* Palette carried over from the Squarespace theme: cream, sage, deep green, terracotta. */
+/* Midnight rose palette. Light mode is the default; dark mode applies when Base.astro sets
+   data-theme="dark" on <html>. --deco is for line drawings only, never text.
+   The two --bg values are repeated in THEME_COLOR in src/lib/theme.ts. */
 :root {
-  --cream: hsl(39 44% 94%);
-  --sage: hsl(95 11% 38%);
-  --sage-soft: hsl(97 12% 67%);
-  --forest: hsl(108 10% 20%);
-  --terracotta: hsl(15 47% 60%);
-
-  --bg: var(--cream);
-  --surface: hsl(39 38% 90%);
-  --field: hsl(40 50% 97%);
-  --text: var(--forest);
-  --muted: hsl(95 8% 36%);
-  --accent: var(--sage);
-  --link: hsl(15 45% 42%);
-  --rule: hsl(97 12% 67% / 0.7);
+  --bg: #f8efed;
+  --surface: #f1e3e0;
+  --text: #3d2a38;
+  --muted: #5c4656;
+  --label: #6e5869;
+  --link: #8f4f60;
+  --deco: #c98f98;
+  --button-bg: #3d2a38;
+  --button-fg: #f8efed;
+  --footer-bg: #3d2a38;
+  --footer-text: #f6ebee;
+  --rule: rgba(61, 42, 56, 0.18);
 
   --font-display: 'Cormorant Garamond Variable', Garamond, Georgia, serif;
   --font-serif: 'EB Garamond Variable', Garamond, Georgia, serif;
@@ -25,6 +25,23 @@
   --radius: 3px;
 
   color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #251a25;
+  --surface: #2e212d;
+  --text: #f6ebee;
+  --muted: #dfccd4;
+  --label: #b9a3ad;
+  --link: #e8c3b9;
+  --deco: #d9a7a0;
+  --button-bg: #e8c3b9;
+  --button-fg: #251a25;
+  --footer-bg: #1b131b;
+  --footer-text: #eee0e4;
+  --rule: rgba(246, 235, 238, 0.18);
+
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -41,7 +58,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: hsl(97 12% 67% / 0.45); }
+::selection { background: color-mix(in srgb, var(--link) 30%, transparent); }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
@@ -61,11 +78,11 @@ a {
   color: var(--link);
   text-underline-offset: 0.22em;
   text-decoration-thickness: 1px;
-  text-decoration-color: hsl(15 45% 42% / 0.4);
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
   transition: text-decoration-color 0.2s;
 }
 a:hover { text-decoration-color: currentColor; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
 img { max-width: 100%; height: auto; display: block; }
 
@@ -85,7 +102,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5em 0; }
   font-size: 0.8rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--label);
   margin: 0 0 0.75rem;
 }
 
@@ -103,8 +120,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5em 0; }
   padding: 0.95rem 1.75rem;
   border: 0;
   border-radius: var(--radius);
-  background: var(--sage);
-  color: var(--cream);
+  background: var(--button-bg);
+  color: var(--button-fg);
   font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 500;
@@ -114,7 +131,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5em 0; }
   cursor: pointer;
   transition: background-color 0.25s;
 }
-.button:hover { background: var(--forest); }
+.button:hover { background: color-mix(in srgb, var(--button-bg) 85%, var(--bg)); }
 
 .section { padding-block: clamp(3rem, 8vw, 6rem); }
 
