@@ -15,6 +15,9 @@
   --footer-text: #f6ebee;
   --rule: rgba(61, 42, 56, 0.18);
   --photo-tint: rgba(232, 180, 188, 0.5);
+  /* Polaroid paper and ink stay light in both themes, so they aren't repeated below. */
+  --paper: #f8efed;
+  --paper-ink: #3d2a38;
 
   --font-display: 'Cormorant Garamond Variable', Garamond, Georgia, serif;
   --font-serif: 'EB Garamond Variable', Garamond, Georgia, serif;

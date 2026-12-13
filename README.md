@@ -81,8 +81,9 @@ When more than one question fits, it moves to the next one each day, so a questi
 | `src/content/blog/` | Field Notes, one Markdown file per post (filename = URL) |
 | `src/assets/blog/` | Field Notes photos (Pages CMS uploads land here) |
 | `.pages.yml` | Pages CMS editor setup |
-| `src/pages/` | One file per page; `blog/[slug].astro` renders posts, `blog/page/[page].astro` the list pages after the first |
-| `src/lib/posts.ts` | Post helpers: sorting, Field Notes per page (`PAGE_SIZE`), card photo sizes |
+| `src/pages/` | One file per page; `blog/[slug].astro` renders posts, `blog/index.astro` the Field Notes scrapbook |
+| `src/lib/posts.ts` | Post helpers: sorting, card and polaroid photo sizes |
+| `src/lib/seasons.ts` | Zodiac seasons from fixed dates, and how the Field Notes scrapbook groups posts into them |
 | `src/lib/sky.ts` | Moon, sign and season maths, copied from the Garden Within app (keep it identical) |
 | `src/lib/sky-table.ts` | Builds two years of sky (moon phase and sign per day, full and new moons, sun sign changes, wheel of the year festivals) at build time |
 | `src/lib/today.ts` | Looks up the reader's day in that table and words the "Today in the garden" cards; runs in the browser |

@@ -55,6 +55,18 @@ export const site = {
     },
   },
 
+  // The /blog scrapbook. The intro is home.notes.body; season names and dates come from src/lib/seasons.ts.
+  fieldNotes: {
+    strip: 'Seasons this year',
+    now: 'now',
+    // "Show 3 more pressed in Libra"
+    more: 'Show {n} more pressed in',
+    resting: 'resting, nothing pressed',
+    empty: 'nothing pressed here yet…',
+    follow: 'Follow on Instagram',
+    began: 'this is where the garden began',
+  },
+
   tools: {
     title: 'Tools for tending your inner landscape',
     lede: 'Simple practices for hearing your own wisdom, and actually living by it.',

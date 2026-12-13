@@ -19,23 +19,11 @@ export function formatDate(date: Date) {
   return date.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
-/** Field Notes cards per page on /blog. */
-export const PAGE_SIZE = 12;
-
-/** Page 1 lives at /blog; later pages at /blog/page/<n>. */
-export function blogPageUrl(n: number) {
-  return n === 1 ? '/blog' : `/blog/page/${n}`;
-}
-
-/** One page of the Field Notes list, plus where it sits among the rest. */
-export async function getPostPage(current: number) {
-  const posts = await getPosts();
-  const last = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
-  return { posts: posts.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE), current, last };
-}
-
 /** Card photo settings, shared so a post page can reuse the exact files the card already loaded. */
 export const cardImage = { widths: [400, 600, 800], width: 800, height: 600, fit: 'cover' as const, quality: 62, sizes: '(min-width: 60rem) 30vw, 90vw' };
+
+/** Square polaroid photo settings for the Field Notes scrapbook. */
+export const polaroidImage = { widths: [300, 450, 600], width: 600, height: 600, fit: 'cover' as const, quality: 62, sizes: '(min-width: 60rem) 14rem, (min-width: 40rem) 30vw, 45vw' };
 
 /** Pairs a post's card photo with its cover so the browser can morph one into the other. */
 export function coverTransitionName(id: string) {
