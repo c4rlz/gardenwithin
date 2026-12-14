@@ -1,66 +1,172 @@
 ---
-import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
+import AppPhone from '../components/AppPhone.astro';
+import ShelfCard from '../components/ShelfCard.astro';
 import { site } from '../content/site';
-import photo from '../assets/tools.jpg';
+import { HONEYPOT, earlyAccessFields } from '../lib/early-access';
+import { shelfColumns, type ShelfImage } from '../lib/shelf';
 import template from '../assets/garden-within-template.png';
 
 const { tools } = site;
+
+// The shelf's cover images, by the key each item in site.tools.shelf names.
+const images: Record<ShelfImage, ImageMetadata> = { 'garden-within-template': template };
+const fields = earlyAccessFields(new URL('/tools/thanks', Astro.site).href);
 ---
 
 <Base title="Tools" description={tools.lede}>
-  <section class="wrap split">
-    <div>
-      <h1>{tools.title}</h1>
-      <p class="lede">{tools.lede}</p>
-      <h2>{tools.why.title}</h2>
-      <p>{tools.why.body}</p>
-    </div>
-    <div class="tools-art">
-      <div class="tint rounded tools-photo">
-        <Image src={photo} alt="" widths={[600, 1200]} width={1200} quality={70} sizes="(min-width: 52rem) 40vw, 90vw" class="photo tools-img" />
+  <section class="prose intro">
+    <p class="eyebrow">{tools.eyebrow}</p>
+    <h1>{tools.title}</h1>
+    <p>{tools.intro}</p>
+  </section>
+
+  <section class="wrap">
+    <div class="feature" id="early-access">
+      <div class="copy">
+        <span class="chip">{tools.app.chip}</span>
+        <h2>{tools.app.title}</h2>
+        <p class="lede">{tools.app.lede}</p>
+        <p>{tools.app.body}</p>
+        <!-- Web3Forms emails each sign-up. The script below sends it in the background and shows the
+             thank-you line; without JavaScript, Web3Forms redirects to /tools/thanks itself. -->
+        <div class="signup" aria-live="polite">
+          <form id="early-access-form" method="POST" action="https://api.web3forms.com/submit">
+            {fields.map((field) => <input type="hidden" name={field.name} value={field.value} />)}
+            <p class="hidden"><label>Leave this empty <input type="checkbox" name={HONEYPOT} tabindex="-1" autocomplete="off" /></label></p>
+            <div class="row">
+              <label class="visually-hidden" for="early-access-email">{tools.earlyAccess.label}</label>
+              <input id="early-access-email" type="email" name="email" autocomplete="email" placeholder={tools.earlyAccess.placeholder} required />
+              <button class="button" type="submit">{tools.earlyAccess.button}</button>
+            </div>
+            <p class="fine">{tools.earlyAccess.note}</p>
+            <p class="error" role="alert" hidden>{tools.earlyAccess.error}</p>
+          </form>
+          <p class="done" hidden>{tools.earlyAccess.thanks.body}</p>
+        </div>
       </div>
-      <span class="rounded-frame" aria-hidden="true"></span>
+      <AppPhone />
+    </div>
+
+    <div class="shelf-head">
+      <div>
+        <p class="eyebrow">{tools.shelfHeading.eyebrow}</p>
+        <h2>{tools.shelfHeading.title}</h2>
+      </div>
+      <p>{tools.shelfHeading.note}</p>
+    </div>
+    <div class="shelf" style={`--cols: ${shelfColumns(tools.shelf.length)}`}>
+      {tools.shelf.map((item) => <ShelfCard item={item} image={item.status === 'ready' ? images[item.image] : undefined} />)}
     </div>
   </section>
 
-  <div class="band">
-    <section class="section wrap split">
-      <Image
-        src={template}
-        alt="The Garden Within template in Notion, with Daily Seeds, Weekly Roots and Blossoms"
-        widths={[600, 1200]} width={1200} quality={70}
-        sizes="(min-width: 52rem) 50vw, 90vw"
-        class="photo soft-frame"
-      />
-      <div>
-        <h2>{tools.template.title}</h2>
-        <p class="lede">{tools.template.tagline}</p>
-        <ul class="parts">{tools.template.parts.map((part) => <li>{part}</li>)}</ul>
-        <a class="button" href={tools.template.href}>{tools.template.cta}</a>
-      </div>
-    </section>
-  </div>
-
-  <section class="section prose">
-    <h2>{tools.more.title}</h2>
-    {tools.more.body.map((p) => <p>{p}</p>)}
+  <section class="prose closing">
+    <p class="signoff">love, carly</p>
   </section>
 </Base>
 
+<script>
+  // Same as /contact: send in the background so people stay on the page, then swap the form for a thank-you.
+  const form = document.querySelector<HTMLFormElement>('#early-access-form')!;
+  const button = form.querySelector('button')!;
+  const error = form.querySelector<HTMLElement>('.error')!;
+  const done = document.querySelector<HTMLElement>('.signup .done')!;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    error.hidden = true;
+    try {
+      const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!(await response.json()).success) throw new Error();
+      form.hidden = true;
+      done.hidden = false;
+    } catch {
+      error.hidden = false;
+      button.disabled = false;
+    }
+  });
+</script>
+
 <style>
-  .split { display: grid; gap: 2.5rem 5rem; align-items: center; }
-  .split:first-child { padding: clamp(1rem, 3vw, 2.5rem) var(--gutter) clamp(3rem, 8vw, 6rem); }
-  .split h1 { font-style: italic; font-weight: 300; }
-  .split h2:first-child { margin-top: 0; }
-  /* The margin leaves room for the frame (20px out), so it doesn't run off a phone screen. */
-  .tools-art { position: relative; margin: 20px; }
-  .tools-photo { aspect-ratio: 4 / 5; max-height: 40rem; }
-  .tools-img { height: 100%; }
-  .parts { list-style: none; padding: 0; margin: 0 0 2rem; }
-  .parts li { padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
-  .parts li:first-child { border-top: 1px solid var(--rule); }
+  .intro { text-align: center; padding-top: clamp(1rem, 3vw, 2.5rem); padding-bottom: 3rem; }
+  .intro h1 { font-style: italic; font-weight: 300; }
+  .intro p:last-child { margin: 0; }
+
+  /* The app card is plum in both themes, so it sets its own colours instead of the theme's. */
+  .feature {
+    --bg: #3d2a38;
+    --text: #f6ebee;
+    --muted: #e3cfd8;
+    --label: #d4b6c2;
+    --link: #f1cfc4;
+    --deco: #e2b0a8;
+    --rule: rgba(246, 235, 238, 0.25);
+    --button-bg: #f1cfc4;
+    --button-fg: #2a1c28;
+
+    display: grid;
+    gap: 1rem 3rem;
+    align-items: center;
+    border-radius: 32px;
+    overflow: hidden;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    background: linear-gradient(140deg, #3d2a38, #5a3a50 60%, #7a4a5f);
+    color: var(--text);
+  }
+  .copy { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; min-width: 0; max-width: var(--measure); }
+  .copy > * { margin: 0; }
+  .chip {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--link);
+    border: 1px solid var(--deco);
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+  }
+
+  .signup { display: flex; flex-direction: column; gap: 0.8rem; width: 100%; }
+  form { display: flex; flex-direction: column; gap: 0.8rem; }
+  form > p { margin: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .row input {
+    flex: 1 1 12rem;
+    min-width: 0;
+    min-height: 52px;
+    padding: 0.8rem 1.2rem;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+  .row input::placeholder { color: var(--label); }
+  .row input:focus { border-color: var(--link); }
+  .row input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .row .button { margin-top: 0; flex: 0 1 auto; }
+  button:disabled { opacity: 0.6; cursor: progress; }
+  .fine { font-size: 0.92rem; font-style: italic; color: var(--muted); }
+  .error { font-family: var(--font-sans); font-size: 0.9rem; color: var(--link); }
+  .done { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 1.4rem; color: var(--link); }
+  .hidden { position: absolute; left: -9999px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .shelf-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin: clamp(3.5rem, 7vw, 5rem) 0 1.6rem; }
+  .shelf-head h2 { margin: 0; }
+  .shelf-head .eyebrow { margin-bottom: 0.4rem; }
+  .shelf-head > p { margin: 0; max-width: 22rem; color: var(--muted); }
+  .shelf { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+
+  .closing { text-align: center; padding-bottom: clamp(3.5rem, 7vw, 5rem); }
+
   @media (min-width: 52rem) {
-    .split { grid-template-columns: 1fr 1fr; }
+    .feature { grid-template-columns: 1.1fr 0.9fr; }
+    .shelf { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
   }
 </style>

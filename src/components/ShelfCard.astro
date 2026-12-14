@@ -1,0 +1,72 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Sprig from './Sprig.astro';
+import { cardParts, type ShelfItem } from '../lib/shelf';
+
+interface Props {
+  item: ShelfItem;
+  /** The cover for a ready item, looked up from its `image` key. */
+  image?: ImageMetadata;
+}
+
+const { item, image } = Astro.props;
+const parts = cardParts(item);
+---
+
+<!-- One card on the /tools shelf. Every card has the same shape; a seedling swaps the cover for a sprig. -->
+<article class:list={['card', 'rounded', { seedling: item.status === 'seedling' }]}>
+  <div class="art">
+    {
+      item.status === 'ready' && image ? (
+        <Image src={image} alt={item.alt} widths={[480, 960]} width={960} quality={70} sizes="(min-width: 52rem) 34rem, 90vw" class="photo cover" />
+      ) : (
+        <Sprig class="card-sprig" />
+      )
+    }
+  </div>
+  <div class="body">
+    <p class="eyebrow">{item.kind}</p>
+    <h3>{item.title}</h3>
+    <p class="description">{item.description}</p>
+    <div class="foot">
+      {
+        'chip' in parts ? (
+          <span class="chip">{parts.chip}</span>
+        ) : (
+          <>
+            <span class="price">{parts.price}</span>
+            <a class="button" href={parts.button.href}>{parts.button.label}</a>
+          </>
+        )
+      }
+    </div>
+  </div>
+</article>
+
+<style>
+  .card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--rule); overflow: hidden; background: var(--bg); }
+  .seedling { border-style: dashed; }
+  .art { aspect-ratio: 16 / 10; background: var(--surface); }
+  .cover { height: 100%; border-radius: 0; }
+  .seedling .art { display: grid; place-items: center; background: color-mix(in srgb, var(--surface) 60%, var(--bg)); }
+  .art :global(.card-sprig) { width: auto; height: 64px; }
+  .body { flex: 1; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.3rem 1.4rem 1.5rem; }
+  .body > * { margin: 0; }
+  .description { font-size: 1rem; color: var(--muted); }
+  .foot { margin-top: auto; padding-top: 0.6rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; }
+  .foot .button { margin-top: 0; }
+  .price { font-family: var(--font-display); font-size: 1.4rem; }
+  .chip {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--link);
+    border: 1px solid var(--deco);
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+  }
+</style>
