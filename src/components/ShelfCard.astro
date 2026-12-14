@@ -47,8 +47,9 @@ const parts = cardParts(item);
 <style>
   .card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--rule); overflow: hidden; background: var(--bg); }
   .seedling { border-style: dashed; }
-  .art { aspect-ratio: 16 / 10; background: var(--surface); }
-  .cover { height: 100%; border-radius: 0; }
+  .art { aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface); }
+  /* <Image> is a component, so the class needs :global to reach its <img>. */
+  .art :global(.cover) { height: 100%; border-radius: 0; object-position: top; }
   .seedling .art { display: grid; place-items: center; background: color-mix(in srgb, var(--surface) 60%, var(--bg)); }
   .art :global(.card-sprig) { width: auto; height: 64px; }
   .body { flex: 1; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.3rem 1.4rem 1.5rem; }
