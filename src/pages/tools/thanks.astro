@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sprig from '../../components/Sprig.astro';
+import { site } from '../../content/site';
+
+// Where Web3Forms sends an early-access sign-up when JavaScript is off.
+const { thanks } = site.tools.earlyAccess;
+---
+
+<Base title="Thank you" noindex>
+  <section class="prose section thanks">
+    <Sprig class="thanks-sprig" />
+    <h1>{thanks.title}</h1>
+    <p>{thanks.body}</p>
+    <div class="actions">
+      <a class="button" href="/tools">Back to Tools</a>
+      <a class="button secondary" href="/blog">Field Notes</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .thanks { text-align: center; }
+  .thanks :global(.thanks-sprig) { width: 48px; height: auto; margin: 0 auto 1rem; }
+  .thanks h1 { font-style: italic; font-weight: 300; }
+  .thanks p { color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.75rem; }
+</style>

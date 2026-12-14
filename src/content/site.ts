@@ -1,6 +1,8 @@
 // All page copy and links. Edit words here; layout lives in src/pages and src/components.
 // Field Notes posts are Markdown files in src/content/blog/<slug>/index.md.
 
+import type { ShelfItem } from '../lib/shelf';
+
 export const site = {
   name: 'The Garden Within',
   description:
@@ -83,29 +85,59 @@ export const site = {
   },
 
   tools: {
+    eyebrow: 'Tools',
     title: 'Tools for tending your inner landscape',
+    // Used as the page's description in search results and link previews.
     lede: 'Simple practices for hearing your own wisdom, and actually living by it.',
-    why: {
-      title: 'Why I made it',
-      body: 'I wanted something that helped me pay attention to my life without turning my life into another thing to optimize. The Garden Within grew out of a practice I’ve used and refined in my own life.',
+    intro: 'Simple practices for hearing your own wisdom. I wanted something that helped me pay attention to my life. Not another thing to optimize.',
+    app: {
+      chip: 'New · Early access',
+      title: 'The Garden Within app',
+      lede: 'Your daily practice, in your pocket.',
+      body: 'Check in each morning. Notice what’s taking root each week. It follows the moon, the seasons and your cycle.',
+      // What screen readers hear for the phone drawing.
+      phoneLabel: 'A preview of the Garden Within app’s Today screen, with the moon, your cycle day and a daily check-in',
     },
-    template: {
-      title: 'The Garden Within',
-      tagline: 'A practice for tending your life.',
-      parts: [
-        '🌱 Daily Seeds — Notice what matters',
-        '🌿 Weekly Roots — Reflect on what is taking root',
-        '🌸 Blossoms — Grow what deserves your attention',
-      ],
-      cta: 'View Template',
-      href: 'https://rattle-layer-d9a.notion.site/The-Garden-Within-509258cd448282cc883e816a3577324a',
+    // Sign-ups are emailed through the contact form's Web3Forms key, with this subject.
+    earlyAccess: {
+      label: 'Email',
+      placeholder: 'Your email',
+      button: 'Join early access',
+      note: 'A small circle first. I’ll email you when there’s a spot.',
+      subject: 'Early access: Garden Within app',
+      error: 'That didn’t go through. Check your email address and try again, or write to me through the contact page.',
+      // Shown in place of the form, and on /tools/thanks when JavaScript is off.
+      thanks: {
+        title: 'Thank you ♡',
+        body: 'You’re on the list. I’ll email you when there’s a spot.',
+      },
     },
-    more: {
-      title: 'More is growing',
-      body: [
-        'Moon, cycle and seasonal worksheets, small rituals and other tools will be planted here as they’re ready.',
-      ],
+    shelfHeading: {
+      eyebrow: 'The shelf',
+      title: 'Sheets and templates',
+      note: 'New tools get planted here as they’re ready.',
     },
+    // One card each. A `ready` item has a cover, price and button; a `seedling` is still growing.
+    // To sell the template later, change its price, button and href.
+    shelf: [
+      {
+        status: 'ready',
+        kind: 'Notion template',
+        title: 'The Garden Within',
+        description: 'Daily Seeds, Weekly Roots and Blossoms. Duplicate it tonight.',
+        image: 'garden-within-template',
+        alt: 'The Garden Within template in Notion, with Daily Seeds, Weekly Roots and Blossoms',
+        price: 'Free for now',
+        button: 'Get the template',
+        href: 'https://rattle-layer-d9a.notion.site/The-Garden-Within-509258cd448282cc883e816a3577324a',
+      },
+      {
+        status: 'seedling',
+        kind: 'Reflection sheets',
+        title: 'More is growing',
+        description: 'Moon, cycle and seasonal sheets, planted here as they’re ready.',
+      },
+    ] satisfies ShelfItem[],
   },
 
   // New page for launch. [Bracketed] text is placeholder for Carly to replace.

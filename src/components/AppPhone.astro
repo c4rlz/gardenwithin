@@ -1,0 +1,120 @@
+---
+// The app's own fonts, loaded on /tools only (where this drawing is).
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/nunito';
+import { site } from '../content/site';
+---
+
+<!-- A drawing of the Garden Within app's Today screen, in the app's own colours and fonts
+     (from garden-within-app/src/theme.css). It's decorative, so swap it for a screenshot or a
+     "Try the sample garden" link whenever there's one. -->
+<div class="stage" role="img" aria-label={site.tools.app.phoneLabel}>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="phone" aria-hidden="true">
+    <div class="screen">
+      <div class="notch"></div>
+      <span class="lbl">Saturday · Dec 13</span>
+      <span class="h">Good morning</span>
+      <span class="theme">Today’s theme: slow and soft</span>
+      <div class="sky">
+        <div class="card"><span class="lbl">Moon</span><span class="t">Waxing crescent</span><span class="m">Set intentions</span></div>
+        <div class="card"><span class="lbl">Cycle</span><span class="t">Day 9</span><span class="m">Inner spring</span></div>
+      </div>
+      <div class="card">
+        <span class="lbl">🌱 Daily seed</span>
+        <span class="t">How do you feel?</span>
+        <div class="pills"><span>calm</span><span>tender</span><span class="off">tired</span><span class="off">bright</span></div>
+      </div>
+      <div class="card">
+        <span class="lbl">What wants your attention?</span>
+        <div class="lines"><i></i><i style="width: 80%"></i><i style="width: 55%"></i></div>
+      </div>
+      <div class="tabbar"><span class="on">Today</span><span>Week</span><span>Blossoms</span><span>Patterns</span></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .stage {
+    /* The app's palette and fonts, kept to the drawing. */
+    --app-blush: #fdf2f1;
+    --app-plum: #4a2f45;
+    --app-muted: #9a7f92;
+    --app-rose: #c4547a;
+    --app-rose-pale: #fbe3ea;
+    --app-lilac: #efe8fb;
+    --app-sage: #e4efdc;
+    --app-shadow: #f0d3d9;
+    --app-display: 'Fraunces Variable', Fraunces, Georgia, serif;
+    --app-body: 'Nunito Variable', Nunito, system-ui, sans-serif;
+
+    position: relative;
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+    padding: 1rem 0;
+  }
+  .glow {
+    position: absolute;
+    inset: 8% 12%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, #e2b0a8 35%, transparent), transparent);
+    filter: blur(10px);
+  }
+  .phone {
+    position: relative;
+    width: min(290px, 78vw);
+    max-width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 42px;
+    padding: 10px;
+    background: #1b131b;
+    box-shadow: 0 30px 60px rgba(20, 10, 20, 0.35), inset 0 0 0 1.5px #4a3a48;
+  }
+  .screen {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 30px 14px 0;
+    border-radius: 33px;
+    overflow: hidden;
+    background: var(--app-blush);
+    color: var(--app-plum);
+    font-family: var(--app-body);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .notch { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 74px; height: 20px; border-radius: 20px; background: #1b131b; }
+  .lbl { font-size: 8.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--app-rose); }
+  .h { font-family: var(--app-display); font-style: italic; font-size: 24px; line-height: 1.05; }
+  .theme { font-family: var(--app-display); font-style: italic; font-size: 13px; color: var(--app-muted); border-bottom: 1px solid var(--app-shadow); padding-bottom: 3px; }
+  .card { display: flex; flex-direction: column; gap: 6px; padding: 10px 11px; border-radius: 16px; background: #fff; box-shadow: 0 2px 0 var(--app-shadow); }
+  .sky { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .sky .card { gap: 2px; padding: 8px 9px; }
+  .sky .card:nth-child(1) { background: var(--app-lilac); }
+  .sky .card:nth-child(2) { background: var(--app-sage); }
+  .t { font-family: var(--app-display); font-weight: 600; font-size: 12.5px; }
+  .m { color: var(--app-muted); font-size: 10px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 4px; }
+  .pills span { padding: 2px 8px; border-radius: 999px; background: var(--app-rose-pale); font-weight: 700; font-size: 9.5px; }
+  .pills span.off { background: transparent; border: 1px solid var(--app-shadow); color: var(--app-muted); font-weight: 400; }
+  .lines { display: flex; flex-direction: column; gap: 5px; }
+  .lines i { display: block; height: 6px; border-radius: 3px; background: #f3e6e9; }
+  .tabbar {
+    display: flex;
+    justify-content: space-around;
+    margin: auto -4px 10px;
+    padding: 5px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(74, 47, 69, 0.12);
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--app-muted);
+  }
+  .tabbar span { padding: 5px 7px; border-radius: 12px; }
+  .tabbar span.on { background: var(--app-rose-pale); color: var(--app-plum); }
+</style>
