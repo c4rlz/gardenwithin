@@ -222,6 +222,11 @@ const themeScript = `(() => {
     text-underline-offset: 0.5em;
     transition: color 0.2s;
   }
+  /* On a phone the five links break 3 and 2, so Contact never sits alone on a second row. */
+  @media (max-width: 30rem) {
+    nav ul::after { content: ''; flex-basis: 100%; order: 1; }
+    nav li:nth-child(n + 4) { order: 2; }
+  }
   nav a:hover { color: var(--text); }
   nav a[aria-current='page'] { color: var(--text); text-decoration: underline 1px var(--deco); }
 
@@ -235,6 +240,9 @@ const themeScript = `(() => {
     color: var(--footer-text);
     text-align: center;
   }
+  /* A page that ends in a band or a padded section already has its space, so the footer meets
+     it directly. Otherwise the band ends in a stripe of page colour, or the gap doubles. */
+  main:has(> :global(.band:last-child), > :global(.section:last-child)) + .site-footer { margin-top: 0; }
   .site-footer p { margin: 0; }
   .land {
     max-width: 34rem;
