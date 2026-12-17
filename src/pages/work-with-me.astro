@@ -57,6 +57,9 @@ const { bookingUrl } = workWithMe.call;
 <style>
   .head { padding-top: clamp(1rem, 3vw, 2.5rem); }
   .head h1 { font-style: italic; font-weight: 300; }
+  /* Headings are centred throughout the page; longer text stays left-aligned. */
+  .head h1, .head .lede, .call { text-align: center; }
+  .call + .prose { text-align: center; }
   .call h2 { margin-top: 0; }
   .offerings h2 { margin-top: 0; text-align: center; font-style: italic; font-weight: 300; }
   .offering-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
@@ -73,6 +76,13 @@ const { bookingUrl } = workWithMe.call;
     border-radius: 22px;
   }
   .offering h3 { margin: 0.5rem 0 0; font-style: italic; font-weight: 400; }
+  /* Side by side, the icon sits beside the words so the card isn't half empty. */
+  @media (min-width: 44rem) {
+    .offering { display: grid; grid-template-columns: 84px 1fr; column-gap: 1.5rem; align-content: start; }
+    .offering > :global(*:first-child) { grid-row: 1 / span 5; }
+    .offering > :not(:first-child) { grid-column: 2; justify-self: start; }
+    .offering h3 { margin-top: 0; }
+  }
   .offering p { margin: 0; }
   .soon {
     padding: 0.15rem 0.75rem;

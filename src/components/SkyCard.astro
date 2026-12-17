@@ -20,11 +20,18 @@ const { label, name } = Astro.props;
   .sky-card {
     --round: 18px;
     border: 1px solid var(--deco);
-    padding: 2.25rem 1.75rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem) 1.5rem;
     text-align: center;
   }
-  .icon { display: block; color: var(--deco); margin-bottom: 1rem; }
+  .icon { display: block; color: var(--deco); margin-bottom: 0.75rem; }
   .icon :global(svg) { display: block; margin: 0 auto; }
-  .sky-card h3 { margin: 0 0 0.4em; font-size: 1.65rem; font-style: italic; }
+  .sky-card h3 { margin: 0 0 0.4em; font-size: 1.5rem; font-style: italic; }
   .line { margin: 0; color: var(--muted); }
+  /* Two across on a phone: smaller words so the cards stay short. */
+  @media (max-width: 40rem) {
+    .sky-card { padding: 1.25rem 0.75rem; }
+    .sky-card :global(.eyebrow) { font-size: 0.68rem; letter-spacing: 0.1em; }
+    .sky-card h3 { font-size: 1.25rem; }
+    .line { font-size: 0.95rem; line-height: 1.5; }
+  }
 </style>

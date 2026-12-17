@@ -146,7 +146,7 @@ export const site = {
     lede: 'For women ready to trust their own wisdom and build a life that feels like theirs.',
     body: [
       'Each session starts by slowing down and noticing what’s alive in you. Then we untangle what you’re carrying. What’s truly yours, and what were you handed? Together we find one small, doable step for the season you’re in. Between sessions, you’ll have simple practices shaped around you and your cycle. No giant plan to reinvent your life. Just steady tending, one step at a time.',
-      'This is for you if you’ve always felt you had to hide parts of yourself to be taken seriously. If you’ve spent years being who everyone needed. If you’ve read every book and still feel the answers are out there somewhere. If you’re a dreamer who struggles to bring ideas down to Earth. Or if a layoff, burnout or big change has cracked things open.',
+      'This is for you if you’ve always felt you had to hide parts of yourself to be taken seriously. If you’ve spent years being who everyone needed. If you’ve read every book and still feel the answers are out there somewhere. If you’re a dreamer who struggles to bring ideas down to Earth. Or if a layoff, burnout or big change has cracked things open. And now you’re finally ready to take your power back.',
       'This isn’t therapy or medical care, and it isn’t a productivity program. If you’re looking for a quick fix or someone to keep you hustling, I’m probably not your person.',
     ],
     // What I offer, shown as cards with illustrated icons. `soon` shows "Coming soon" and links to Contact.

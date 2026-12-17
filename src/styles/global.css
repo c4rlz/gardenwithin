@@ -24,7 +24,8 @@
   --font-sans: 'Source Sans 3 Variable', system-ui, sans-serif;
   --font-script: 'Pinyon Script', cursive;
 
-  --measure: 38rem;
+  /* About 66 characters a line at body size, plus the side gutters. */
+  --measure: 34rem;
   --wide: 68rem;
   --gutter: clamp(1rem, 4vw, 2rem);
   --radius: 3px;
@@ -79,6 +80,8 @@ h2 { font-size: clamp(2rem, 2vw + 1rem, 2.6rem); }
 h3, h4 { font-size: 1.6rem; }
 
 p { margin: 0 0 1.1em; }
+/* No single word left alone on a paragraph's last line. */
+p, li, figcaption, blockquote { text-wrap: pretty; }
 
 a {
   color: var(--link);
@@ -122,6 +125,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5em 0; }
   font-size: clamp(1.4rem, 1vw + 1rem, 1.65rem);
   line-height: 1.4;
   color: var(--muted);
+  text-wrap: balance;
 }
 
 .button {

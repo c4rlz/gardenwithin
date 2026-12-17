@@ -143,6 +143,8 @@ const searchCover = await getImage({ src: cover, width: 160, height: 160, fit: '
   }
   .cover { height: 100%; background: none; }
   /* A drop cap on the first paragraph, even when the post opens with a heading. */
+  /* The paragraph holds its drop cap, so a short first paragraph doesn't indent the next one. */
+  .body > :global(p:first-of-type) { display: flow-root; }
   .body > :global(p:first-of-type)::first-letter {
     float: left;
     margin: 0.06em 0.08em 0 0;
@@ -210,4 +212,7 @@ const searchCover = await getImage({ src: cover, width: 160, height: 160, fit: '
   .pager a:hover { color: var(--link); }
   .pager .eyebrow { margin: 0; }
   .pager .older { text-align: right; margin-left: auto; }
+  /* With no newer note, the older one has the whole row and doesn't wrap early. */
+  .pager span:empty + .older { max-width: none; }
+  .pager a { text-wrap: balance; }
 </style>
