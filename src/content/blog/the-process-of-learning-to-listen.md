@@ -95,4 +95,6 @@ I often have visions of how magical this world would be if each woman was living
 
 I know it starts within, by honouring that voice that knows.
 
+If you'd like to try it, tomorrow morning, before you open your inbox, ask yourself: What is important for today? What does good enough look like? What is not my problem? I'd love to hear what comes up.
+
 I’m excited to continue to share this journey with you.
