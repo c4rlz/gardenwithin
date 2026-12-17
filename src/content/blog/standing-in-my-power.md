@@ -5,6 +5,8 @@ description: >-
   This year started with a question about how to live more aligned with myself.
   As it ends, I'm sharing what surfaced, what I'm releasing, and what I'm
   choosing to carry forward.
+cover: ../../assets/blog/img-4248-2.jpg
+coverAlt: Sunset in Africa
 question: >-
   Where in your life are you still waiting for permission to show up as
   yourself?
