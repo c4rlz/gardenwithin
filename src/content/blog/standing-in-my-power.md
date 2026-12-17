@@ -9,7 +9,7 @@ question: >-
   Where in your life are you still waiting for permission to show up as
   yourself?
 bucket: Unlearning
-draft: true
+draft: false
 ---
 This year has been filled with a lot of searching. It all started with a question of how I find a day to day experience that is more aligned with me. And now as I reflect at the ending of 2026, I have a lot more insight and clarity that I'm moving from. I know I am on the path to something very beautiful and bespoke.
 
