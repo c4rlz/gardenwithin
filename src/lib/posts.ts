@@ -8,6 +8,17 @@ export async function getPosts() {
   return posts.map(withFallbacks).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+/** Drafts, for their preview pages only (see draftUrl). */
+export async function getDrafts() {
+  const drafts = await getCollection('blog', ({ data }) => data.draft);
+  return drafts.map(withFallbacks);
+}
+
+/** Where a draft can be seen before it's published. Not linked from anywhere, and kept out of search. */
+export function draftUrl(id: string) {
+  return `/blog/draft/${id}`;
+}
+
 export type Post = ReturnType<typeof withFallbacks>;
 
 function withFallbacks(post: CollectionEntry<'blog'>) {
