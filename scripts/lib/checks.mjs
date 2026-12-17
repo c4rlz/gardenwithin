@@ -25,14 +25,17 @@ export function findPostProblems(posts, photoExists) {
 }
 
 /**
- * Before the build: no post is named like a year, since /blog/2026 is that year's Field Notes page.
+ * Before the build: no post takes the address of another page: a year (/blog/2026 is that year's
+ * Field Notes page) or "draft" (/blog/draft lists the drafts).
  * `files` are the post filenames, drafts too, since a draft gets published later.
  */
-export function findSlugYearProblems(files) {
-  return files
-    .map((file) => [file, file.replace(/\.md$/, '')])
-    .filter(([, slug]) => /^\d{4}$/.test(slug))
-    .map(([file, slug]) => `${file} has the same address as the ${slug} Field Notes page (/blog/${slug}); rename it`);
+export function findSlugProblems(files) {
+  return files.flatMap((file) => {
+    const slug = file.replace(/\.md$/, '');
+    if (/^\d{4}$/.test(slug)) return [`${file} has the same address as the ${slug} Field Notes page (/blog/${slug}); rename it`];
+    if (slug === 'draft') return [`${file} has the same address as the drafts page (/blog/draft); rename it`];
+    return [];
+  });
 }
 
 /** The longest a season line can be, in characters (an emoji counts as one). */

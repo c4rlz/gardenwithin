@@ -16,7 +16,7 @@ const { title, description } = post.data;
 
 <Base title={`Draft: ${title}`} description={description} noindex>
   <p class="prose draft-note" role="note">
-    <strong>Draft preview.</strong> This isn't on the site yet. Untick Draft in Pages CMS to publish it.
+    <strong>Draft preview.</strong> This isn't on the site yet. Untick Draft in Pages CMS to publish it. <a href="/blog/draft">All drafts</a>
   </p>
   <PostArticle post={post} draft />
 </Base>
@@ -34,4 +34,5 @@ const { title, description } = post.data;
     text-align: center;
   }
   .draft-note strong { color: var(--text); }
+  .draft-note a { margin-left: 0.5rem; white-space: nowrap; }
 </style>
