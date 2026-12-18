@@ -62,6 +62,7 @@ content:
           values: ["Cycles & nature", "Unlearning", "Everyday magic", "Belonging"]
       - name: draft
         label: Draft (hidden from the site)
+        description: "Ticked, the post stays off the site. To see it as it will look, save, wait a minute or two, then open [your drafts](https://gardenwithin.ca/blog/draft). Only people with the link can find them."
         type: boolean
         default: false
       - name: body

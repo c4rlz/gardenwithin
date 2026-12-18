@@ -1,0 +1,55 @@
+---
+// Every draft, each linking to its preview. Linked only from the Draft field in Pages CMS; search engines leave it out.
+import Base from '../../../layouts/Base.astro';
+import { draftUrl, formatDate, getDrafts } from '../../../lib/posts';
+
+const drafts = (await getDrafts()).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Base title="Drafts" noindex>
+  <div class="prose drafts">
+    <p class="eyebrow">Field Notes</p>
+    <h1>Drafts</h1>
+    <p class="lede">These aren't on the site yet. Open one to see it as it will look.</p>
+    {
+      drafts.length ? (
+        <ul>
+          {drafts.map((post) => (
+            <li>
+              <a href={draftUrl(post.id)}>{post.data.title}</a>
+              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty">No drafts right now.</p>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .drafts { padding-top: clamp(1rem, 3vw, 2.5rem); }
+  .drafts h1 { margin-bottom: 0.5rem; }
+  .lede, .empty { color: var(--muted); }
+  ul { margin: 2.5rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  li a {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--text);
+    text-decoration: none;
+    text-wrap: balance;
+  }
+  li a:hover { color: var(--link); }
+  time { font-family: var(--font-sans); font-size: 0.85rem; color: var(--muted); }
+</style>

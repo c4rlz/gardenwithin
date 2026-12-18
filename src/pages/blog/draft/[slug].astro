@@ -1,0 +1,38 @@
+---
+// A draft exactly as it will look once published, at /blog/draft/<slug>. Nothing links here, and search engines
+// and Field Notes search leave it out. Unticking Draft in Pages CMS moves it to /blog/<slug>.
+import Base from '../../../layouts/Base.astro';
+import PostArticle from '../../../components/PostArticle.astro';
+import { getDrafts } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const drafts = await getDrafts();
+  return drafts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description } = post.data;
+---
+
+<Base title={`Draft: ${title}`} description={description} noindex>
+  <p class="prose draft-note" role="note">
+    <strong>Draft preview.</strong> This isn't on the site yet. Untick Draft in Pages CMS to publish it. <a href="/blog/draft">All drafts</a>
+  </p>
+  <PostArticle post={post} draft />
+</Base>
+
+<style>
+  .draft-note {
+    margin-top: clamp(1rem, 3vw, 2rem);
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--deco);
+    border-radius: 12px;
+    background: var(--surface);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  .draft-note strong { color: var(--text); }
+  .draft-note a { margin-left: 0.5rem; white-space: nowrap; }
+</style>
