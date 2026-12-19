@@ -11,7 +11,7 @@ question: What's one idea that's been quietly asking for your attention?
 bucket: Unlearning
 draft: false
 ---
-I've always believed the body is wise. Whether I listened to mine is another story.
+I've always believed the body is wise. I've tried my best to listen.
 
 Then my life got turned upside down, and whatever listening I had been doing went quiet as I focused on more fundamental problems. My habits, rituals, routines, and support network were all uprooted within two years of profound change. I went through a phase of pushing through instead of listening.
 
