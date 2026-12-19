@@ -25,7 +25,7 @@ A great gift you can give someone is to see them in their highest light when the
 
 Thankfully, although a lot of my day-to-day had changed dramatically, I had my loved ones who held the image of who I truly am. They served as a very important mirror, as they would show surprise by my negative attitude. They held space for me, and helped me slowly work on getting myself back to a neutral place. 
 
-The body is our greatest ally, constantly giving us feedback into our options based on how we feel.
+The body is our greatest ally, constantly giving us feedback based on how we feel.
 
 In this phase, my greatest learning was that when I stopped listening to my body, I started creating in a direction that led to more discomfort. I can look back at clear moments in time where I felt a negative emotion about a decision, my body was communicating “no” and I pushed through it. This is a huge lesson for me to learn, honouring the sacredness of “no” and being guided by what feels like “yes”.
 
@@ -33,7 +33,7 @@ So begins the journey back to myself
 
 The first step looked like determining what kind of environments and relationships were supportive for me, and making sure that my experience included only that. Putting myself in an environment where I feel calm, grounded and at peace was a very important step so that I could listen to myself. This becomes the fertile soil upon which growth may occur.
 
-It took a while of stillness and rest to first unwind from the earlier years. It didn’t look like immediately getting back on track, it looked a bit like sliding further into the darkness and through to the other side. It looked like finally saying no to things that didn’t interest me. Learning slowly which of my habits needed to be changed. Exploring my new environment to find what felt like home. Spending a lot of time rebuilding trust with myself by acting on my inner guidance instead.
+It took a while of stillness and rest to first unwind from the earlier years. It didn’t look like immediately getting back on track, it looked a bit like sliding further into the darkness and through to the other side. It looked like finally saying no to things that didn’t interest me. Learning slowly which of my habits needed to be changed. Exploring my new environment to find what felt like home. Spending a lot of time rebuilding trust with myself by acting on my inner guidance instead of seeking external validation.
 
 ## Learning to listen
 
@@ -41,7 +41,7 @@ Once I created a space where I could truly listen to myself, a huge nagging insi
 
 I could no longer ignore the fact that my work days were draining all of my life force while lacking a sense of purpose, so I started to unpack what I could do to direct my path at something that would feel fulfilling.
 
-September of 2025, I deeply reflected on my energetic rhythm and I created a system to help me find that path, one that would support me in tending my thoughts, ideas, and musings while keeping me focused on what was important to me.
+In September of 2025, I deeply reflected on my energetic rhythm and I created a system to help me find that path, one that would support me in tending my thoughts, ideas, and musings while keeping me focused on what was important to me.
 
 ## Daily reflections
 
@@ -91,7 +91,7 @@ I call this process The Garden Within because it has been a process of gently te
 
 This process has become a guiding light for me. It keeps me coming back to what I have defined is important for me. It’s been over a year of honouring this process, and I have continued to deepen the skill of following through on my inner callings.
 
-It has caused me to follow through on many dreams. I’ve created this blog. I’ve put myself in situations that required courage. I’ve started a yoga teacher training. Slowly, one step at a time, I am returning home to myself.
+It has helped me to follow through on many dreams that ask for courage. I’ve created this blog. I'm beginning to share more of myself. I’ve started a yoga teacher training. Slowly, one step at a time, I am returning home to myself.
 
 I recently turned this process into an app so that I can add even more detail to my planning process, like my cycle and the stars, and analyze patterns over time.
 
@@ -99,7 +99,7 @@ Although for now it’s just for my own personal use, I am feeling called to eve
 
 I often have visions of how magical this world would be if each woman was living in her power, listening to her own inner guidance instead of society’s prescription of who she should be.
 
-*I know it starts within, by honouring that voice that knows.*
+*I know it starts within, by honouring the inner voice that knows.*
 
 If you'd like to try it, tomorrow morning, before you open your inbox, ask yourself: What is important for today? What does good enough look like? What is not my problem? I'd love to hear what comes up.
 
