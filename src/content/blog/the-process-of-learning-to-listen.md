@@ -15,13 +15,13 @@ I've always believed the body is wise. Whether I listened to mine is another sto
 
 Then my life got turned upside down, and whatever listening I had been doing went quiet as I focused on more fundamental problems. My habits, rituals, routines, and support network were all uprooted within two years of profound change. I went through a phase of pushing through instead of listening.
 
-## It all took a toll on my body and lifestyle
+It all took a toll on my body and lifestyle
 
-Month after month, I would watch myself change further into a form that was unfamiliar. My clothes stopped fitting. My jaw was constantly sore from clenching. I felt sadness like I hadn’t felt before as I felt a lack of belonging in my new situation despite my efforts to cultivate community. My energy plummeted into a place of despair and negativity that made me question whether the magic simply leaves at a certain age.
+Month after month, I would watch myself change further into a form that was unfamiliar. My clothes stopped fitting. My jaw was constantly sore from clenching. I felt deep lack of belonging. My energy plummeted into a place of despair and negativity that made me question whether the magic simply leaves at a certain age.
 
 The choices I was making were leading me further and further into isolation, until I had no choice but to face myself fully. Looking back, I think the Universe was giving me a bit of a time out.
 
-## A great gift you can give someone is to see them in their highest light when they are unable to
+A great gift you can give someone is to see them in their highest light when they are unable to
 
 Thankfully, although a lot of my day-to-day had changed dramatically, I had my loved ones who held the image of who I truly am. They served as a very important mirror, as they would show surprise by my negative attitude. They held space for me, and helped me slowly work on getting myself back to a neutral place. 
 
@@ -29,7 +29,7 @@ The body is our greatest ally, constantly giving us feedback into our options ba
 
 In this phase, my greatest learning was that when I stopped listening to my body, I started creating in a direction that led to more discomfort. I can look back at clear moments in time where I felt a negative emotion about a decision, my body was communicating “no” and I pushed through it. This is a huge lesson for me to learn, honouring the sacredness of “no” and being guided by what feels like “yes”.
 
-## So begins the journey back to myself
+So begins the journey back to myself
 
 The first step looked like determining what kind of environments and relationships were supportive for me, and making sure that my experience included only that. Putting myself in an environment where I feel calm, grounded and at peace was a very important step so that I could listen to myself. This becomes the fertile soil upon which growth may occur.
 
