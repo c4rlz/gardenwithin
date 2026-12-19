@@ -5,7 +5,7 @@ description: >-
   After a few years of pushing through instead of listening, I built a simple
   practice to find my way back to myself. This is the story of The Garden
   Within.
-cover: ../../assets/blog/img-7246.jpg
+cover: ../../assets/blog/the-process-of-learning-to-listen.jpg
 coverAlt: A sunrise over the mountains
 question: What's one idea that's been quietly asking for your attention?
 bucket: Unlearning
