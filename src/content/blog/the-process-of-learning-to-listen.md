@@ -5,6 +5,7 @@ description: >-
   After a few years of pushing through instead of listening, I built a simple
   practice to find my way back to myself. This is the story of The Garden
   Within.
+cover: ../../assets/blog/img-7246.jpg
 question: What's one idea that's been quietly asking for your attention?
 bucket: Unlearning
 draft: true
