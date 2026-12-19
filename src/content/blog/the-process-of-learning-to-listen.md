@@ -15,25 +15,29 @@ For as long as I can remember, I have been a follower of the holistic health met
 
 Through my 20s, I cultivated a team of health care professionals that I would see regularly with the intention of maintaining health in all ways. I have always had a deep awareness of how what I ingest impacts me, and so I am conscious about the decisions I make around ingredients. I am not trying to proclaim I was perfect at it, I was far from perfect and I knew it.
 
-Then my life got turned upside down, and while my beliefs about what was good for me remained, I was no longer living by them as I was focused on some more fundamental problems. My habits, rituals, routines, and support network all became uprooted within the span of two years of profound change. I went through a phase of pushing through instead of listening. It all took a toll on my body and lifestyle.
+Then my life got turned upside down, and while my beliefs about what was good for me remained, I was no longer living by them as I was focused on some more fundamental problems. My habits, rituals, routines, and support network all became uprooted within the span of two years of profound change. I went through a phase of pushing through instead of listening. 
+
+## It all took a toll on my body and lifestyle
 
 Month after month, I would watch myself change further into a form that was unfamiliar. My clothes stopped fitting. My jaw was constantly sore from clenching. I felt sadness like I hadn’t felt before as I felt a lack of belonging in my new situation despite my efforts to cultivate community. My energy plummeted into a place of despair and negativity that made me question whether the magic simply leaves at a certain age.
 
 The choices I was making were leading me further and further into isolation, until I had no choice but to face myself fully. Looking back, I think the Universe was giving me a bit of a time out.
 
-Thankfully, although a lot of my day-to-day had changed dramatically, I had my loved ones who held the image of who I truly am. They served as a very important mirror, as they would show surprise by my negative attitude. They held space for me, and helped me slowly work on getting myself back to a neutral place. A great gift you can give someone is to see them in their highest light when they are unable to.
+## A great gift you can give someone is to see them in their highest light when they are unable to
+
+Thankfully, although a lot of my day-to-day had changed dramatically, I had my loved ones who held the image of who I truly am. They served as a very important mirror, as they would show surprise by my negative attitude. They held space for me, and helped me slowly work on getting myself back to a neutral place. 
 
 The body is our greatest ally, constantly giving us feedback into our options based on how we feel.
 
 In this phase, my greatest learning was that when I stopped listening to my body, I started creating in a direction that led to more discomfort. I can look back at clear moments in time where I felt a negative emotion about a decision, my body was communicating “no” and I pushed through it. This is a huge lesson for me to learn, honouring the sacredness of “no” and being guided by what feels like “yes”.
 
-So begins the journey back to myself.
+## So begins the journey back to myself
 
 The first step looked like determining what kind of environments and relationships were supportive for me, and making sure that my experience included only that. Putting myself in an environment where I feel calm, grounded and at peace was a very important step so that I could listen to myself. This becomes the fertile soil upon which growth may occur.
 
 It took a while of stillness and rest to first unwind from the earlier years. It didn’t look like immediately getting back on track, it looked a bit like sliding further into the darkness and through to the other side. It looked like finally saying no to things that didn’t interest me. Learning slowly which of my habits needed to be changed. Exploring my new environment to find what felt like home. Spending a lot of time rebuilding trust with myself by acting on my inner guidance instead.
 
-Once I created a space where I could truly listen to myself, a huge nagging insight came to ask to be addressed.
+## Once I created a space where I could truly listen to myself, a huge nagging insight came to ask to be addressed
 
 I could no longer ignore the fact that my work days were draining all of my life force while lacking a sense of purpose, so I started to unpack what I could do to direct my path at something that would feel fulfilling.
 
