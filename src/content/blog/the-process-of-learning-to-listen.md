@@ -11,11 +11,9 @@ question: What's one idea that's been quietly asking for your attention?
 bucket: Unlearning
 draft: false
 ---
-For as long as I can remember, I have been a follower of the holistic health methodology. I had an experience when I was 16 that caused me to lose my blind faith in the Western medical system, and opened my eyes to the innate intelligence that exists within our bodies. I’ve always associated our attitudes with our health. So joyfulness equates health.
+I've always believed the body is wise. Whether I listened to mine is another story.
 
-Through my 20s, I cultivated a team of health care professionals that I would see regularly with the intention of maintaining health in all ways. I have always had a deep awareness of how what I ingest impacts me, and so I am conscious about the decisions I make around ingredients. I am not trying to proclaim I was perfect at it, I was far from perfect and I knew it.
-
-Then my life got turned upside down, and while my beliefs about what was good for me remained, I was no longer living by them as I was focused on some more fundamental problems. My habits, rituals, routines, and support network all became uprooted within the span of two years of profound change. I went through a phase of pushing through instead of listening. 
+Then my life got turned upside down, and whatever listening I had been doing went quiet as I focused on more fundamental problems. My habits, rituals, routines, and support network were all uprooted within two years of profound change. I went through a phase of pushing through instead of listening.
 
 ## It all took a toll on my body and lifestyle
 
