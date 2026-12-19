@@ -9,7 +9,7 @@ cover: ../../assets/blog/img-7246.jpg
 coverAlt: A sunrise over the mountains
 question: What's one idea that's been quietly asking for your attention?
 bucket: Unlearning
-draft: true
+draft: false
 ---
 For as long as I can remember, I have been a follower of the holistic health methodology. I had an experience when I was 16 that caused me to lose my blind faith in the Western medical system, and opened my eyes to the innate intelligence that exists within our bodies. I’ve always associated our attitudes with our health. So joyfulness equates health.
 
