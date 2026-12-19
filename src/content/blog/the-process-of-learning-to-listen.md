@@ -35,7 +35,9 @@ The first step looked like determining what kind of environments and relationshi
 
 It took a while of stillness and rest to first unwind from the earlier years. It didn’t look like immediately getting back on track, it looked a bit like sliding further into the darkness and through to the other side. It looked like finally saying no to things that didn’t interest me. Learning slowly which of my habits needed to be changed. Exploring my new environment to find what felt like home. Spending a lot of time rebuilding trust with myself by acting on my inner guidance instead.
 
-## Once I created a space where I could truly listen to myself, a huge nagging insight came to ask to be addressed
+## Learning to listen
+
+Once I created a space where I could truly listen to myself, a huge nagging insight came to ask to be addressed
 
 I could no longer ignore the fact that my work days were draining all of my life force while lacking a sense of purpose, so I started to unpack what I could do to direct my path at something that would feel fulfilling.
 
@@ -71,7 +73,7 @@ My weekly reflections track larger movements:
 - The theme of the week
 - The general energy tone of the week
 
-## Ideas
+## Honouring Ideas
 
 What I find most enjoyable about my system is that I’ve been building a habit of tracking my ideas, and tracking following through with them.
 
