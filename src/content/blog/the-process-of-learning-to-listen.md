@@ -97,7 +97,7 @@ Although for now it’s just for my own personal use, I am feeling called to eve
 
 I often have visions of how magical this world would be if each woman was living in her power, listening to her own inner guidance instead of society’s prescription of who she should be.
 
-## I know it starts within, by honouring that voice that knows.
+*I know it starts within, by honouring that voice that knows.*
 
 If you'd like to try it, tomorrow morning, before you open your inbox, ask yourself: What is important for today? What does good enough look like? What is not my problem? I'd love to hear what comes up.
 
