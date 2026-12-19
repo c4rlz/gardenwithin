@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "intro": {
+    "label": "Before you begin",
+    "title": "Let's find what you need right now",
+    "lines": [
+      "These questions shape the garden you'll tend each day.",
+      "There are no right answers, only honest ones."
+    ],
+    "tips": [
+      "Find a quiet minute. Take a breath first.",
+      "Answer for the life you have now, not the one you think you should have.",
+      "Pick what you want, not what you think you ought to want.",
+      "You can change all of it later."
+    ],
+    "button": "I'm ready"
+  },
+  "wants": [
+    {
+      "id": "energy",
+      "label": "Energy in my body",
+      "sets": { "area": { "id": "movement", "name": "Movement", "habits": [{ "id": "walks", "label": "A short walk" }] } },
+      "gets": [
+        { "id": "notime", "label": "No time", "adjust": { "habits": [{ "id": "walks", "label": "A 10-minute walk" }] } },
+        { "id": "startstop", "label": "I start, then stop", "adjust": { "habits": [{ "id": "walks", "label": "A 5-minute walk" }] } },
+        { "id": "body", "label": "My body hurts or feels off", "adjust": { "habits": [{ "id": "stretch", "label": "Gentle stretching" }], "bodyNotes": ["Sore body", "Low energy"] } },
+        { "id": "begin", "label": "I don't know where to begin", "adjust": { "habits": [{ "id": "walks", "label": "A walk after one meal" }] } }
+      ]
+    },
+    {
+      "id": "rest",
+      "label": "Rest and better sleep",
+      "sets": { "area": { "id": "body", "name": "Body care", "habits": [{ "id": "sleep", "label": "In bed at the same time each night" }] }, "bodyNotes": ["Poor sleep"] },
+      "gets": [
+        { "id": "late", "label": "Late nights", "adjust": { "habits": [{ "id": "sleep", "label": "In bed 15 minutes earlier" }] } },
+        { "id": "screens", "label": "My phone keeps me up", "adjust": { "habits": [{ "id": "screens", "label": "Phone away before bed" }] } },
+        { "id": "mind", "label": "My mind won't settle", "adjust": { "questions": [{ "id": "putDown", "text": "What can I put down tonight?", "when": "evening" }] } },
+        { "id": "wake", "label": "I wake in the night", "adjust": { "bodyNotes": ["Woke in the night"] } }
+      ]
+    },
+    {
+      "id": "calm",
+      "label": "Calm in my mind",
+      "sets": {
+        "area": { "id": "grounding", "name": "Inner grounding", "habits": [{ "id": "pause", "label": "A few quiet minutes" }] },
+        "questions": [{ "id": "calm", "text": "What would help me feel calm today?", "when": "morning" }]
+      },
+      "gets": [
+        { "id": "busy", "label": "Too much on my plate", "adjust": { "habits": [{ "id": "pause", "label": "Three slow breaths" }] } },
+        { "id": "worry", "label": "I worry a lot", "adjust": { "questions": [{ "id": "notMine", "text": "Not my problem", "when": "morning" }] } },
+        { "id": "body", "label": "I feel it in my body", "adjust": { "bodyNotes": ["Tight shoulders"] } },
+        { "id": "startstop", "label": "I start, then stop", "adjust": { "habits": [{ "id": "pause", "label": "One quiet minute" }] } }
+      ]
+    },
+    {
+      "id": "create",
+      "label": "Time to create",
+      "sets": {
+        "area": { "id": "creativity", "name": "Creativity", "habits": [{ "id": "create", "label": "Time to create" }] },
+        "blossom": "Something I want to create"
+      },
+      "gets": [
+        { "id": "notime", "label": "No time", "adjust": { "habits": [{ "id": "create", "label": "15 minutes to create" }] } },
+        { "id": "startstop", "label": "I start, then stop", "adjust": { "habits": [{ "id": "create", "label": "Make one small thing" }] } },
+        { "id": "doubt", "label": "I doubt myself", "adjust": { "questions": [{ "id": "noticed", "text": "What did I notice today?", "when": "evening" }] } },
+        { "id": "begin", "label": "I don't know where to begin", "adjust": { "habits": [{ "id": "capture", "label": "Write down one idea" }] } }
+      ]
+    },
+    {
+      "id": "work",
+      "label": "Purpose in my work",
+      "sets": {
+        "area": { "id": "work", "name": "Work", "habits": [{ "id": "focus", "label": "One focused block" }] },
+        "questions": [{ "id": "matters", "text": "What matters today?", "when": "morning" }]
+      },
+      "gets": [
+        { "id": "scattered", "label": "Too many things at once", "adjust": { "habits": [{ "id": "focus", "label": "One thing first" }] } },
+        { "id": "nostop", "label": "I don't stop", "adjust": { "habits": [{ "id": "close", "label": "Close the laptop on time" }] } },
+        { "id": "unsure", "label": "I'm not sure what I want", "adjust": { "questions": [{ "id": "clarity", "text": "What wants clarity?", "when": "morning" }] } },
+        { "id": "drained", "label": "It drains me", "adjust": { "questions": [{ "id": "workEnergy", "text": "What gave me energy at work?", "when": "evening" }] } }
+      ]
+    },
+    {
+      "id": "outside",
+      "label": "Time outside",
+      "sets": { "area": { "id": "nature", "name": "Nature", "habits": [{ "id": "outside", "label": "Morning light" }] } },
+      "gets": [
+        { "id": "notime", "label": "No time", "adjust": { "habits": [{ "id": "outside", "label": "Five minutes outside" }] } },
+        { "id": "weather", "label": "The weather", "adjust": { "habits": [{ "id": "outside", "label": "Light by a window" }] } },
+        { "id": "forget", "label": "I forget", "adjust": { "habits": [{ "id": "outside", "label": "Step outside after I wake" }] } }
+      ]
+    },
+    {
+      "id": "close",
+      "label": "Closeness with people I love",
+      "sets": { "area": { "id": "connection", "name": "Connection", "habits": [{ "id": "people", "label": "Time with people I love" }] } },
+      "gets": [
+        { "id": "notime", "label": "No time", "adjust": { "habits": [{ "id": "people", "label": "A short call or message" }] } },
+        { "id": "far", "label": "They live far away", "adjust": { "habits": [{ "id": "people", "label": "Reach out to one person" }] } },
+        { "id": "tired", "label": "I'm too tired", "adjust": { "habits": [{ "id": "people", "label": "A quiet hour together" }] } },
+        { "id": "alone", "label": "I feel alone", "adjust": { "questions": [{ "id": "closeTo", "text": "Who did I feel close to today?", "when": "evening" }] } }
+      ]
+    },
+    {
+      "id": "cycle",
+      "label": "Feeling in tune with my cycle",
+      "sets": { "bodyNotes": ["Cramps", "Bloating"], "cycle": true },
+      "gets": [
+        { "id": "pain", "label": "Pain", "adjust": { "bodyNotes": ["Back pain"] } },
+        { "id": "tired", "label": "Feeling tired", "adjust": { "bodyNotes": ["Fatigue"] } },
+        { "id": "moods", "label": "My moods shift", "adjust": { "bodyNotes": ["Irritable"] } },
+        { "id": "changes", "label": "My body changes", "adjust": { "bodyNotes": ["Tender breasts", "Cravings"] } }
+      ]
+    },
+    {
+      "id": "know",
+      "label": "Knowing myself better",
+      "sets": { "allWeekly": true },
+      "gets": [
+        { "id": "notime", "label": "No time to reflect", "adjust": { "questions": [{ "id": "clear", "text": "What became clear?", "when": "evening" }] } },
+        { "id": "begin", "label": "I don't know where to begin", "adjust": { "questions": [{ "id": "noticed", "text": "What did I notice today?", "when": "evening" }] } },
+        { "id": "patterns", "label": "Old patterns", "adjust": { "questions": [{ "id": "brain", "text": "What is my brain telling me?", "when": "morning" }] } }
+      ]
+    }
+  ],
+  "writing": [
+    { "id": "taps", "label": "Just a few taps", "count": 0 },
+    { "id": "one", "label": "One question", "count": 1 },
+    { "id": "few", "label": "A few questions", "count": 4 }
+  ],
+  "base": {
+    "bodyNotes": ["Poor sleep", "Headache"],
+    "back": [
+      { "id": "learned", "text": "What did I learn about myself this week?" },
+      { "id": "energy", "text": "What gave me energy?" },
+      { "id": "drained", "text": "What drained me?" }
+    ],
+    "ahead": [
+      { "id": "keep", "text": "What do I want to keep doing?" },
+      { "id": "focus", "text": "What deserves most of my energy next week?" }
+    ],
+    "moreBack": [
+      { "id": "aligned", "text": "What felt most aligned with the life I'm creating?" },
+      { "id": "how", "text": "What did I learn about how I want to work or live?" },
+      { "id": "surprised", "text": "What surprised me?" },
+      { "id": "shape", "text": "Where did the shape of my days hold, and where did it slip?" },
+      { "id": "carry", "text": "What do I want to carry forward?" }
+    ],
+    "moreAhead": [
+      { "id": "differently", "text": "What do I want to do differently?" },
+      { "id": "step", "text": "What is one concrete step toward my ideal life?" },
+      { "id": "notfocus", "text": "What am I intentionally not focusing on?" }
+    ],
+    "questions": [
+      { "id": "matters", "text": "What matters today?", "when": "morning" },
+      { "id": "clear", "text": "What became clear?", "when": "evening" },
+      { "id": "clarity", "text": "What wants clarity?", "when": "morning" },
+      { "id": "tomorrow", "text": "For tomorrow", "when": "evening" }
+    ],
+    "ratings": ["None", "Some", "Consistent"],
+    "shapeRatings": ["Rarely", "Sometimes", "Mostly"]
+  }
+}
