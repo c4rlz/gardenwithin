@@ -1,0 +1,352 @@
+---
+import Base from '../../layouts/Base.astro';
+import EarlyAccessForm from '../../components/EarlyAccessForm.astro';
+import Ornament from '../../components/Ornament.astro';
+import Sprig from '../../components/Sprig.astro';
+import { site } from '../../content/site';
+import { appQuiz } from '../../lib/app-quiz-schema';
+
+// The quiz that opens the app. Without JavaScript it's a worksheet; with it, the script below builds
+// her summary and the app's /start link. Her answers stay in the page: nothing is stored or sent.
+const { app } = site;
+const { quiz: words } = site.tools;
+const quiz = await appQuiz();
+const { intro } = quiz;
+const hints: Record<string, string> = words.write.hints;
+const startingWrite = quiz.writing.some((l) => l.id === 'one') ? 'one' : quiz.writing[0]?.id;
+// What the script needs that isn't in the quiz file.
+const scriptWords = {
+  wantsNote: words.wants.note,
+  wantsFull: words.wants.full,
+  empty: words.garden.empty,
+  cycle: words.garden.cycle,
+  weekly: words.garden.weekly,
+};
+---
+
+<Base title={words.title} description={words.lede}>
+  <section class="prose head">
+    <svg class="blossom" viewBox="0 0 120 24" width="120" height="24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
+      <line x1="0" y1="12" x2="44" y2="12" />
+      <line x1="76" y1="12" x2="120" y2="12" />
+      <circle cx="60" cy="6.5" r="3" />
+      <circle cx="65.23" cy="10.3" r="3" />
+      <circle cx="63.23" cy="16.45" r="3" />
+      <circle cx="56.77" cy="16.45" r="3" />
+      <circle cx="54.77" cy="10.3" r="3" />
+      <circle cx="60" cy="12" r="1" fill="currentColor" stroke="none" />
+    </svg>
+    <p class="eyebrow">{intro.label}</p>
+    <h1>{intro.title}</h1>
+    {intro.lines.map((line) => <p class="lede">{line}</p>)}
+    <ul class="tips">
+      {intro.tips.map((tip) => <li>{tip}</li>)}
+    </ul>
+    <p class="privacy">{words.privacy}</p>
+    <p class="worksheet">{words.worksheet}</p>
+    <a class="button" href="#wants">{intro.button}</a>
+  </section>
+
+  <div class="quiz" data-quiz={JSON.stringify(quiz)} data-words={JSON.stringify(scriptWords)} data-app-url={app.url}>
+    <section class="step" id="wants" aria-labelledby="wants-title">
+      <header class="step-head">
+        <p class="eyebrow">{words.wants.number}</p>
+        <h2 id="wants-title">{words.wants.title}</h2>
+        <p class="note" data-wants-note>{words.wants.note}</p>
+      </header>
+      <div class="choices" role="group" aria-labelledby="wants-title">
+        {
+          quiz.wants.map((want) => (
+            <label class="choice">
+              <input class="visually-hidden" type="checkbox" name="want" value={want.id} />
+              <span>{want.label}</span>
+            </label>
+          ))
+        }
+      </div>
+    </section>
+
+    <Ornament class="divider" />
+
+    <section class="step" aria-labelledby="gets-title">
+      <header class="step-head">
+        <p class="eyebrow">{words.gets.number}</p>
+        <h2 id="gets-title">{words.gets.title}</h2>
+        <p class="note">{words.gets.note}</p>
+      </header>
+      <p class="empty" data-gets-empty>{words.gets.empty}</p>
+      <div class="gets-list" data-gets-list>
+        {
+          quiz.wants.map((want) => (
+            <div class="gets" data-want={want.id} role="group" aria-labelledby={`gets-${want.id}`}>
+              <p class="gets-for" id={`gets-${want.id}`}>{want.label}</p>
+              <div class="pills">
+                {want.gets.map((get) => (
+                  <label class="pill">
+                    <input class="visually-hidden" type="checkbox" name={`gets-${want.id}`} value={get.id} />
+                    <span>{get.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <Ornament class="divider" />
+
+    <section class="step" aria-labelledby="write-title">
+      <header class="step-head">
+        <p class="eyebrow">{words.write.number}</p>
+        <h2 id="write-title">{words.write.title}</h2>
+      </header>
+      <div class="choices writing" role="radiogroup" aria-labelledby="write-title">
+        {
+          quiz.writing.map((level) => (
+            <label class="choice level">
+              <input class="visually-hidden" type="radio" name="write" value={level.id} checked={level.id === startingWrite} />
+              <svg class="icon" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
+                {level.id === 'taps' && (
+                  <>
+                    <circle cx="9" cy="16" r="3" />
+                    <circle cx="16" cy="16" r="3" />
+                    <circle cx="23" cy="16" r="3" />
+                  </>
+                )}
+                {level.id === 'one' && <path d="M8 24 L22 6 a2.5 2.5 0 0 1 3.5 3.5 L11.5 27 L7 28 Z" />}
+                {level.id !== 'taps' && level.id !== 'one' && <path d="M6 10h20M6 16h20M6 22h13" />}
+              </svg>
+              <span class="level-label">{level.label}</span>
+              {hints[level.id] && <span class="hint">{hints[level.id]}</span>}
+            </label>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="garden" aria-labelledby="garden-title">
+      <Sprig class="garden-sprig" />
+      <p class="eyebrow" id="garden-title">{words.garden.label}</p>
+      <p class="headline" aria-live="polite" data-summary>{words.garden.worksheet}</p>
+      <ul class="planted" aria-label={words.garden.plantedLabel} data-planted></ul>
+      {
+        app.open ? (
+          <>
+            <a class="button" href={`${app.url}/start`} data-start-link>
+              {words.garden.button}
+            </a>
+            <p class="fine">{words.garden.openNote}</p>
+          </>
+        ) : (
+          <div class="garden-signup">
+            <EarlyAccessForm id="quiz-early-access" />
+          </div>
+        )
+      }
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { MAX_WANTS, plantedOf, startLink, summaryOf, type Answers, type Planted, type Quiz } from '../../lib/app-quiz';
+
+  interface Words {
+    wantsNote: string;
+    wantsFull: string;
+    empty: string;
+    cycle: Planted;
+    weekly: Planted;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-quiz]');
+  if (root) setUp(root);
+
+  function setUp(root: HTMLElement) {
+    const quiz: Quiz = JSON.parse(root.dataset.quiz ?? '{}');
+    const words: Words = JSON.parse(root.dataset.words ?? '{}');
+    const appUrl = root.dataset.appUrl ?? '';
+    const wantInputs = [...root.querySelectorAll<HTMLInputElement>('input[name="want"]')];
+    const getsGroups = [...root.querySelectorAll<HTMLElement>('.gets[data-want]')];
+    const getsList = root.querySelector<HTMLElement>('[data-gets-list]');
+    const wantsNote = root.querySelector<HTMLElement>('[data-wants-note]');
+    const empty = root.querySelector<HTMLElement>('[data-gets-empty]');
+    const summary = root.querySelector<HTMLElement>('[data-summary]');
+    const planted = root.querySelector<HTMLElement>('[data-planted]');
+    const link = root.querySelector<HTMLAnchorElement>('[data-start-link]');
+
+    // Her wants, in the order she picked them. A browser can restore ticks on Back, so start from those.
+    let picked = wantInputs.filter((input) => input.checked).map((input) => input.value).slice(0, MAX_WANTS);
+
+    const answers = (): Answers => ({
+      wants: picked,
+      gets: Object.fromEntries(
+        picked.map((id) => [id, [...root.querySelectorAll<HTMLInputElement>(`input[name="gets-${id}"]:checked`)].map((input) => input.value)]),
+      ),
+      write: root.querySelector<HTMLInputElement>('input[name="write"]:checked')?.value ?? 'one',
+    });
+
+    function plantedItem({ name, note }: Planted): HTMLLIElement {
+      const item = document.createElement('li');
+      const strong = document.createElement('span');
+      strong.className = 'planted-name';
+      strong.textContent = name;
+      item.append(strong, note ? ` · ${note}` : '');
+      return item;
+    }
+
+    function update() {
+      const full = picked.length >= MAX_WANTS;
+      for (const input of wantInputs) {
+        input.checked = picked.includes(input.value);
+        input.disabled = full && !input.checked;
+      }
+      if (wantsNote) wantsNote.textContent = full ? words.wantsFull : words.wantsNote;
+
+      // Only the picked wants' "gets in the way", in the order she picked them.
+      for (const group of getsGroups) group.classList.toggle('shown', picked.includes(group.dataset.want ?? ''));
+      for (const id of picked) {
+        const group = getsGroups.find((g) => g.dataset.want === id);
+        if (group && getsList) getsList.append(group);
+      }
+      empty?.classList.toggle('shown', picked.length === 0);
+
+      const now = answers();
+      if (summary) summary.textContent = picked.length ? summaryOf(quiz, now) : words.empty;
+      planted?.replaceChildren(...plantedOf(quiz, now, { cycle: words.cycle, weekly: words.weekly }).map(plantedItem));
+
+      if (link) {
+        if (picked.length) {
+          link.href = startLink(appUrl, quiz, now);
+          link.removeAttribute('aria-disabled');
+        } else {
+          link.removeAttribute('href');
+          link.setAttribute('aria-disabled', 'true');
+        }
+      }
+    }
+
+    root.addEventListener('change', (event) => {
+      const input = event.target;
+      if (input instanceof HTMLInputElement && input.name === 'want') {
+        picked = input.checked ? [...picked, input.value].slice(0, MAX_WANTS) : picked.filter((id) => id !== input.value);
+      }
+      update();
+    });
+    update();
+  }
+</script>
+
+<style>
+  .head { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: clamp(1rem, 3vw, 2.5rem); padding-bottom: 1.5rem; }
+  .head > * { margin: 0 0 1rem; }
+  .blossom { display: block; color: var(--deco); margin-bottom: 1.5rem; }
+  .head h1 { font-weight: 400; }
+  .head .lede { margin-bottom: 0.4rem; }
+  .tips { list-style: none; padding: 0; margin: 1rem 0 1.5rem; display: flex; flex-direction: column; gap: 0.35rem; color: var(--muted); }
+  .privacy, .worksheet { font-style: italic; font-size: 0.95rem; color: var(--label); }
+  /* The worksheet note is only for readers without JavaScript (Base.astro adds the .js class). */
+  :global(.js) .worksheet { display: none; }
+
+  .quiz {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 2rem var(--gutter) clamp(3.5rem, 7vw, 5rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 6vw, 4rem);
+  }
+  .quiz :global(.divider) { align-self: center; }
+  .step { display: flex; flex-direction: column; gap: 1.4rem; scroll-margin-top: 1.5rem; }
+  .step-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.4rem; }
+  .step-head > * { margin: 0; }
+  .step-head h2 { font-size: clamp(1.9rem, 2vw + 1rem, 2.5rem); }
+  .note { font-style: italic; color: var(--muted); }
+
+  /* Choice cards: a thin rose outline, filled when picked. The input inside is hidden but still focusable. */
+  .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 4.5rem;
+    padding: 1rem;
+    border: 1px solid var(--deco);
+    border-radius: 18px;
+    text-align: center;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, opacity 0.2s;
+  }
+  .choice:has(:checked), .pill:has(:checked) { background: var(--button-bg); border-color: var(--button-bg); color: var(--button-fg); }
+  .choice:has(:disabled) { opacity: 0.4; cursor: default; }
+  .choice:has(:focus-visible), .pill:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: 3px; }
+
+  .writing { grid-template-columns: 1fr; }
+  .level { flex-direction: column; gap: 0.5rem; padding: 1.5rem 1rem; }
+  .icon { color: var(--deco); }
+  .level:has(:checked) .icon { color: currentColor; }
+  .level-label { font-family: var(--font-display); font-style: italic; font-size: 1.5rem; line-height: 1.15; }
+  .hint { font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
+  .level:has(:checked) .hint { color: inherit; opacity: 0.85; }
+
+  /* "What gets in the way": italic outlined pills, grouped under each want. */
+  .gets-list { display: flex; flex-direction: column; gap: 1.75rem; }
+  .gets { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+  .gets-for { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 1.5rem; line-height: 1.2; text-align: center; }
+  .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+  .pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.35rem 1.2rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-style: italic;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .empty {
+    display: none;
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px dashed var(--deco);
+    border-radius: 18px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--label);
+  }
+  /* With JavaScript, only the picked wants' pills show, or the empty note. Without it, all of them. */
+  :global(.js) .gets:not(.shown) { display: none; }
+  :global(.js) .empty.shown { display: block; }
+
+  .garden {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding: clamp(1.75rem, 5vw, 2.75rem) clamp(1.25rem, 5vw, 3rem);
+    border: 1px solid var(--deco);
+    border-radius: 20px;
+    background: var(--surface);
+  }
+  .garden > * { margin: 0; }
+  .garden :global(.garden-sprig) { width: 40px; height: auto; }
+  .headline { max-width: 36rem; font-family: var(--font-display); font-style: italic; font-size: clamp(1.6rem, 1.5vw + 1rem, 2.1rem); line-height: 1.25; }
+  .planted { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; color: var(--muted); }
+  .planted:empty { display: none; }
+  .planted :global(.planted-name) { color: var(--text); }
+  .garden .button[aria-disabled='true'] { background: var(--rule); color: var(--label); cursor: default; }
+  .fine { font-size: 0.92rem; font-style: italic; color: var(--label); }
+  .garden-signup { width: 100%; max-width: 30rem; text-align: left; }
+
+  @media (min-width: 40rem) {
+    .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>
