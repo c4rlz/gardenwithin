@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import sample from '../src/content/app-quiz.json';
 import { APP_QUIZ_URL, appQuizSchema, loadAppQuiz } from '../src/lib/app-quiz-schema';
-import { MAX_WANTS, plantedOf, startHash, startLink, summaryOf, type Answers } from '../src/lib/app-quiz';
+import { answersText, MAX_WANTS, plantedOf, startHash, startLink, summaryOf, type Answers } from '../src/lib/app-quiz';
 import { site } from '../src/content/site';
 
 // The checked-in copy of the app's quiz file is the sample.
@@ -134,5 +134,26 @@ describe('plantedOf', () => {
 
   test('her cycle and a fuller weekly look-back use the given words', () => {
     expect(plantedOf(quiz, answers(['cycle', 'know']), words)).toEqual([words.cycle, words.weekly]);
+  });
+});
+
+describe('answersText (her answers, sent with an early access sign-up)', () => {
+  test('lists her wants, what gets in the way, and how much she writes, in plain words', () => {
+    const quiz = appQuizSchema.parse(sample);
+    const [first, second] = quiz.wants;
+    const get = first!.gets[0]!;
+    const answers: Answers = { wants: [first!.id, second!.id], gets: { [first!.id]: [get.id] }, write: quiz.writing[0]!.id };
+    const text = answersText(quiz, answers, 'https://app.test');
+    expect(text).toContain(first!.label);
+    expect(text).toContain(second!.label);
+    expect(text).toContain(get.label);
+    expect(text).toContain(quiz.writing[0]!.label);
+    // The link Carly can send her once there's a spot, so her garden starts from these answers.
+    expect(text).toContain(startLink('https://app.test', quiz, answers));
+  });
+
+  test('with nothing picked, says so', () => {
+    const quiz = appQuizSchema.parse(sample);
+    expect(answersText(quiz, { wants: [], gets: {}, write: 'one' }, 'https://app.test')).toBe('No answers picked.');
   });
 });

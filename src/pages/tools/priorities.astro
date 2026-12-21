@@ -140,7 +140,8 @@ const scriptWords = {
           </>
         ) : (
           <div class="garden-signup">
-            <EarlyAccessForm id="quiz-early-access" />
+            <p class="closed-note">{words.garden.closedNote}</p>
+            <EarlyAccessForm id="quiz-early-access" withAnswers />
           </div>
         )
       }
@@ -149,7 +150,7 @@ const scriptWords = {
 </Base>
 
 <script>
-  import { MAX_WANTS, plantedOf, startLink, summaryOf, type Answers, type Planted, type Quiz } from '../../lib/app-quiz';
+  import { answersText, MAX_WANTS, plantedOf, startLink, summaryOf, type Answers, type Planted, type Quiz } from '../../lib/app-quiz';
 
   interface Words {
     wantsNote: string;
@@ -174,6 +175,7 @@ const scriptWords = {
     const summary = root.querySelector<HTMLElement>('[data-summary]');
     const planted = root.querySelector<HTMLElement>('[data-planted]');
     const link = root.querySelector<HTMLAnchorElement>('[data-start-link]');
+    const answersField = root.querySelector<HTMLInputElement>('[data-quiz-answers]');
 
     // Her wants, in the order she picked them. A browser can restore ticks on Back, so start from those.
     let picked = wantInputs.filter((input) => input.checked).map((input) => input.value).slice(0, MAX_WANTS);
@@ -214,6 +216,8 @@ const scriptWords = {
       const now = answers();
       if (summary) summary.textContent = picked.length ? summaryOf(quiz, now) : words.empty;
       planted?.replaceChildren(...plantedOf(quiz, now, { cycle: words.cycle, weekly: words.weekly }).map(plantedItem));
+
+      if (answersField) answersField.value = answersText(quiz, now, appUrl);
 
       if (link) {
         if (picked.length) {
@@ -345,6 +349,7 @@ const scriptWords = {
   .garden .button[aria-disabled='true'] { background: var(--rule); color: var(--label); cursor: default; }
   .fine { font-size: 0.92rem; font-style: italic; color: var(--label); }
   .garden-signup { width: 100%; max-width: 30rem; text-align: left; }
+  .closed-note { margin: 0 0 0.9rem; text-align: center; font-style: italic; color: var(--muted); }
 
   @media (min-width: 40rem) {
     .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -132,3 +132,21 @@ export function plantedOf(quiz: Quiz, answers: Answers, words: { cycle: Planted;
     return [];
   });
 }
+
+/**
+ * Her answers in plain words, sent with an early access sign-up so Carly knows what she's growing toward, plus
+ * the /start link Carly can send her once there's a spot, so her garden starts from these answers.
+ */
+export function answersText(quiz: Quiz, answers: Answers, appUrl: string): string {
+  if (answers.wants.length === 0) return 'No answers picked.';
+  const lines = answers.wants.flatMap((id) => {
+    const want = quiz.wants.find((w) => w.id === id);
+    if (!want) return [];
+    const gets = (answers.gets[id] ?? []).flatMap((g) => want.gets.find((x) => x.id === g)?.label ?? []);
+    return [gets.length ? `${want.label} (in the way: ${gets.join(', ')})` : want.label];
+  });
+  const writing = quiz.writing.find((w) => w.id === answers.write)?.label;
+  if (writing) lines.push(`Writing: ${writing}`);
+  lines.push(`Her garden link: ${startLink(appUrl, quiz, answers)}`);
+  return lines.join('\n');
+}

@@ -128,7 +128,7 @@ export const site = {
       // The page's tab title and its description in search results.
       title: 'Find your priorities',
       lede: 'A short quiz to find what you want more of. Your answers set up your garden in the Garden Within app.',
-      privacy: 'Your answers stay in your browser. Nothing is sent or saved.',
+      privacy: 'Your answers stay in your browser, unless you ask for an invitation.',
       // Shown only when JavaScript is off.
       worksheet: 'This page works as a worksheet. Note your answers as you go. The app asks these questions too.',
       wants: {
@@ -164,6 +164,8 @@ export const site = {
         weekly: { name: 'Each week', note: 'The full look-back and look-ahead.' },
         button: 'Open my garden',
         openNote: 'Your answers travel in the link to the app. This site keeps nothing.',
+        // While the app is invitation only: above the early access sign-up.
+        closedNote: 'Your garden is ready to plant. Leave your email, and I’ll send your invitation with these answers.',
       },
     },
     shelfHeading: {
