@@ -37,9 +37,11 @@ export const appQuizSchema: z.ZodType<Quiz> = z.object({
         label: z.string().min(1),
         sets: effect,
         gets: z.array(z.object({ id: z.string().min(1), label: z.string().min(1), adjust: effect })),
+        archetype: z.object({ name: z.string().min(1), line: z.string().min(1) }),
       }),
     )
     .min(1),
+  archetypeWords: z.object({ title: z.string().min(1), with: z.string().min(1), gentle: z.string().min(1) }),
   writing: z.array(z.object({ id: z.string().min(1), label: z.string().min(1), count: z.number().int().min(0) })).min(1),
   base: z.object({
     bodyNotes: z.array(z.string()),

@@ -23,7 +23,8 @@ export interface Effect {
 }
 
 export interface GetsInTheWay { id: string; label: string; adjust: Effect }
-export interface Want { id: string; label: string; sets: Effect; gets: GetsInTheWay[] }
+export interface Archetype { name: string; line: string }
+export interface Want { id: string; label: string; sets: Effect; gets: GetsInTheWay[]; archetype: Archetype }
 export interface WritingLevel { id: string; label: string; count: number }
 export interface QuizIntro { label: string; title: string; lines: string[]; tips: string[]; button: string }
 
@@ -32,6 +33,8 @@ export interface Quiz {
   version: number;
   intro: QuizIntro;
   wants: Want[];
+  /** The words around her archetype: `{name}` and `{names}` are filled in. */
+  archetypeWords: { title: string; with: string; gentle: string };
   writing: WritingLevel[];
   base: {
     bodyNotes: string[];
@@ -149,4 +152,27 @@ export function answersText(quiz: Quiz, answers: Answers, appUrl: string): strin
   if (writing) lines.push(`Writing: ${writing}`);
   lines.push(`Her garden link: ${startLink(appUrl, quiz, answers)}`);
   return lines.join('\n');
+}
+
+/** Her quiz result as an archetype: the same rule as the app's `archetypeOf` (src/onboarding/apply.ts). */
+export interface ArchetypeResult { name: string; title: string; line: string; with?: string; gentle?: string }
+
+/** "The Wild One" → "a Wild One", "The Elder" → "an Elder". */
+const articled = (name: string) => {
+  const rest = name.replace(/^The /, '');
+  return `${/^[aeiou]/i.test(rest) ? 'an' : 'a'} ${rest}`;
+};
+const lowerThe = (name: string) => name.replace(/^The /, 'the ');
+const listOf = (names: string[]) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
+
+export function archetypeOf(quiz: Quiz, answers: Answers): ArchetypeResult | undefined {
+  const picked = answers.wants.flatMap((id) => quiz.wants.filter((w) => w.id === id));
+  const [first, ...others] = picked;
+  if (!first) return undefined;
+  const words = quiz.archetypeWords;
+  const result: ArchetypeResult = { name: first.archetype.name, title: words.title.replace('{name}', articled(first.archetype.name)), line: first.archetype.line };
+  if (others.length) result.with = words.with.replace('{names}', listOf(others.map((w) => lowerThe(w.archetype.name))));
+  const gets = answers.gets[first.id] ?? [];
+  if (first.gets.some((g) => gets.includes(g.id) && (g.adjust.habits?.length ?? 0) > 0)) result.gentle = words.gentle;
+  return result;
 }

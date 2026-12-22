@@ -128,7 +128,13 @@ const scriptWords = {
     <section class="garden" aria-labelledby="garden-title">
       <Sprig class="garden-sprig" />
       <p class="eyebrow" id="garden-title">{words.garden.label}</p>
-      <p class="headline" aria-live="polite" data-summary>{words.garden.worksheet}</p>
+      <div class="archetype" aria-live="polite" data-archetype hidden>
+        <p class="headline" data-archetype-title></p>
+        <p class="archetype-with" data-archetype-with></p>
+        <p class="archetype-line" data-archetype-line></p>
+        <p class="archetype-line" data-archetype-gentle></p>
+      </div>
+      <p class="summary-line" aria-live="polite" data-summary>{words.garden.worksheet}</p>
       <ul class="planted" aria-label={words.garden.plantedLabel} data-planted></ul>
       {
         app.open ? (
@@ -150,7 +156,7 @@ const scriptWords = {
 </Base>
 
 <script>
-  import { answersText, MAX_WANTS, plantedOf, startLink, summaryOf, type Answers, type Planted, type Quiz } from '../../lib/app-quiz';
+  import { answersText, archetypeOf, MAX_WANTS, plantedOf, startLink, summaryOf, type Answers, type Planted, type Quiz } from '../../lib/app-quiz';
 
   interface Words {
     wantsNote: string;
@@ -176,6 +182,13 @@ const scriptWords = {
     const planted = root.querySelector<HTMLElement>('[data-planted]');
     const link = root.querySelector<HTMLAnchorElement>('[data-start-link]');
     const answersField = root.querySelector<HTMLInputElement>('[data-quiz-answers]');
+    const archetype = root.querySelector<HTMLElement>('[data-archetype]');
+    const setText = (sel: string, text?: string) => {
+      const el = root.querySelector<HTMLElement>(sel);
+      if (!el) return;
+      el.textContent = text ?? '';
+      el.hidden = !text;
+    };
 
     // Her wants, in the order she picked them. A browser can restore ticks on Back, so start from those.
     let picked = wantInputs.filter((input) => input.checked).map((input) => input.value).slice(0, MAX_WANTS);
@@ -218,6 +231,13 @@ const scriptWords = {
       planted?.replaceChildren(...plantedOf(quiz, now, { cycle: words.cycle, weekly: words.weekly }).map(plantedItem));
 
       if (answersField) answersField.value = answersText(quiz, now, appUrl);
+
+      const result = archetypeOf(quiz, now);
+      if (archetype) archetype.hidden = !result;
+      setText('[data-archetype-title]', result?.title);
+      setText('[data-archetype-with]', result?.with);
+      setText('[data-archetype-line]', result?.line);
+      setText('[data-archetype-gentle]', result?.gentle);
 
       if (link) {
         if (picked.length) {
@@ -343,6 +363,12 @@ const scriptWords = {
   .garden > * { margin: 0; }
   .garden :global(.garden-sprig) { width: 40px; height: auto; }
   .headline { max-width: 36rem; font-family: var(--font-display); font-style: italic; font-size: clamp(1.6rem, 1.5vw + 1rem, 2.1rem); line-height: 1.25; }
+  .archetype { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+  .archetype[hidden] { display: none; }
+  .archetype-with { margin: 0; font-family: var(--font-sans); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); }
+  .archetype-line { margin: 0; max-width: 32rem; font-style: italic; color: var(--muted); }
+  .archetype-with[hidden], .archetype-line[hidden] { display: none; }
+  .summary-line { margin: 0.6rem 0 0; max-width: 34rem; }
   .planted { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; color: var(--muted); }
   .planted:empty { display: none; }
   .planted :global(.planted-name) { color: var(--text); }

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import sample from '../src/content/app-quiz.json';
 import { APP_QUIZ_URL, appQuizSchema, loadAppQuiz } from '../src/lib/app-quiz-schema';
-import { answersText, MAX_WANTS, plantedOf, startHash, startLink, summaryOf, type Answers } from '../src/lib/app-quiz';
+import { answersText, archetypeOf, MAX_WANTS, plantedOf, startHash, startLink, summaryOf, type Answers } from '../src/lib/app-quiz';
 import { site } from '../src/content/site';
 
 // The checked-in copy of the app's quiz file is the sample.
@@ -155,5 +155,38 @@ describe('answersText (her answers, sent with an early access sign-up)', () => {
   test('with nothing picked, says so', () => {
     const quiz = appQuizSchema.parse(sample);
     expect(answersText(quiz, { wants: [], gets: {}, write: 'one' }, 'https://app.test')).toBe('No answers picked.');
+  });
+});
+
+describe('archetypeOf (her quiz result as an archetype, the same rule as the app)', () => {
+  const quiz = appQuizSchema.parse(sample);
+  const pick = (wants: string[], gets: Record<string, string[]> = {}): Answers => ({ wants, gets, write: 'one' });
+
+  test('her first pick is her archetype, with its line', () => {
+    const r = archetypeOf(quiz, pick(['energy']));
+    expect(r?.title).toBe("You're growing a Wild One's garden");
+    expect(r?.line).toBe(quiz.wants.find((w) => w.id === 'energy')!.archetype.line);
+    expect(r?.with).toBeUndefined();
+  });
+
+  test('her other picks add a note, in order', () => {
+    expect(archetypeOf(quiz, pick(['energy', 'outside']))?.with).toBe('with a little of the Wanderer');
+    expect(archetypeOf(quiz, pick(['energy', 'outside', 'cycle']))?.with).toBe('with a little of the Wanderer and the Moon Keeper');
+  });
+
+  test('"an" before a vowel, and never "a The"', () => {
+    for (const want of quiz.wants) expect(archetypeOf(quiz, pick([want.id]))?.title).not.toMatch(/\ba The\b|\ban? the\b/i);
+    expect(archetypeOf(quiz, pick(['outside']))?.title).toBe("You're growing a Wanderer's garden");
+  });
+
+  test('the gentle line only when what gets in the way makes her habits smaller', () => {
+    const energy = quiz.wants.find((w) => w.id === 'energy')!;
+    const smaller = energy.gets.find((g) => (g.adjust.habits?.length ?? 0) > 0)!;
+    expect(archetypeOf(quiz, pick(['energy'], { energy: [smaller.id] }))?.gentle).toBe(quiz.archetypeWords.gentle);
+    expect(archetypeOf(quiz, pick(['energy']))?.gentle).toBeUndefined();
+  });
+
+  test('nothing picked, no archetype', () => {
+    expect(archetypeOf(quiz, pick([]))).toBeUndefined();
   });
 });
