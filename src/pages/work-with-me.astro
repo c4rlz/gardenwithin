@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import OfferingIcon from '../components/OfferingIcon.astro';
+import Ornament from '../components/Ornament.astro';
 import { site } from '../content/site';
 
 const { workWithMe } = site;
@@ -11,8 +12,21 @@ const { bookingUrl } = workWithMe.call;
   <section class="prose head">
     <h1>{workWithMe.title}</h1>
     <p class="lede">{workWithMe.lede}</p>
-    {workWithMe.body.map((p) => <p>{p}</p>)}
+    <Ornament class="ww-divider" />
   </section>
+
+  {
+    workWithMe.sections.map((section, i) => (
+      <div class:list={{ band: i % 2 === 1 }}>
+        <section class="wrap story">
+          <h2>{section.heading}</h2>
+          <div class="story-body">
+            {section.body.map((p) => <p>{p}</p>)}
+          </div>
+        </section>
+      </div>
+    ))
+  }
 
   <section class="section wrap offerings" aria-labelledby="offerings-title">
     <h2 id="offerings-title">{workWithMe.offerings.title}</h2>
@@ -60,6 +74,19 @@ const { bookingUrl } = workWithMe.call;
   /* Headings are centred throughout the page; longer text stays left-aligned. */
   .head h1, .head .lede, .call { text-align: center; }
   .call + .prose { text-align: center; }
+  :global(.ww-divider) { margin: 2.5rem auto; }
+  .story { padding-block: clamp(2rem, 4vw, 3.5rem); }
+  .story h2 { margin: 0 0 1rem; font-style: italic; font-weight: 300; }
+  .story-body p { margin: 0 0 1em; }
+  .story-body p:last-child { margin-bottom: 0; }
+  /* On wide screens the heading sits beside its words, so the page isn't one long column. */
+  @media (min-width: 64rem) {
+    .story { display: grid; grid-template-columns: 20rem minmax(0, var(--measure)); justify-content: center; column-gap: 3rem; align-items: start; }
+    .story h2 { margin: 0; text-align: right; }
+  }
+  @media (max-width: 63.99rem) {
+    .story { max-width: var(--measure); }
+  }
   .call h2 { margin-top: 0; }
   .offerings h2 { margin-top: 0; text-align: center; font-style: italic; font-weight: 300; }
   .offering-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
