@@ -15,10 +15,16 @@
     ],
     "button": "I'm ready"
   },
+  "archetypeWords": {
+    "title": "You're growing {name}'s garden",
+    "with": "with a little of {names}",
+    "gentle": "So your garden starts small, and grows with you."
+  },
   "wants": [
     {
       "id": "energy",
       "label": "Energy in my body",
+      "archetype": { "name": "The Wild One", "line": "You're ready to move, play and feel alive in your body." },
       "sets": { "area": { "id": "movement", "name": "Movement", "habits": [{ "id": "walks", "label": "A short walk" }] } },
       "gets": [
         { "id": "notime", "label": "No time", "adjust": { "habits": [{ "id": "walks", "label": "A 10-minute walk" }] } },
@@ -30,6 +36,7 @@
     {
       "id": "rest",
       "label": "Rest and better sleep",
+      "archetype": { "name": "The Dreamer", "line": "You're making room to rest, so new things can take shape." },
       "sets": { "area": { "id": "body", "name": "Body care", "habits": [{ "id": "sleep", "label": "In bed at the same time each night" }] }, "bodyNotes": ["Poor sleep"] },
       "gets": [
         { "id": "late", "label": "Late nights", "adjust": { "habits": [{ "id": "sleep", "label": "In bed 15 minutes earlier" }] } },
@@ -41,6 +48,7 @@
     {
       "id": "calm",
       "label": "Calm in my mind",
+      "archetype": { "name": "The Listener", "line": "You're quieting the noise to hear your own wisdom." },
       "sets": {
         "area": { "id": "grounding", "name": "Inner grounding", "habits": [{ "id": "pause", "label": "A few quiet minutes" }] },
         "questions": [{ "id": "calm", "text": "What would help me feel calm today?", "when": "morning" }]
@@ -55,6 +63,7 @@
     {
       "id": "create",
       "label": "Time to create",
+      "archetype": { "name": "The Maker", "line": "Something wants to come through your hands." },
       "sets": {
         "area": { "id": "creativity", "name": "Creativity", "habits": [{ "id": "create", "label": "Time to create" }] },
         "blossom": "Something I want to create"
@@ -69,6 +78,7 @@
     {
       "id": "work",
       "label": "Purpose in my work",
+      "archetype": { "name": "The Weaver", "line": "You're weaving your work into the life you want." },
       "sets": {
         "area": { "id": "work", "name": "Work", "habits": [{ "id": "focus", "label": "One focused block" }] },
         "questions": [{ "id": "matters", "text": "What matters today?", "when": "morning" }]
@@ -83,6 +93,7 @@
     {
       "id": "outside",
       "label": "Time outside",
+      "archetype": { "name": "The Wanderer", "line": "The land is calling you back to yourself." },
       "sets": { "area": { "id": "nature", "name": "Nature", "habits": [{ "id": "outside", "label": "Morning light" }] } },
       "gets": [
         { "id": "notime", "label": "No time", "adjust": { "habits": [{ "id": "outside", "label": "Five minutes outside" }] } },
@@ -93,6 +104,7 @@
     {
       "id": "close",
       "label": "Closeness with people I love",
+      "archetype": { "name": "The Gatherer", "line": "You're gathering your people close." },
       "sets": { "area": { "id": "connection", "name": "Connection", "habits": [{ "id": "people", "label": "Time with people I love" }] } },
       "gets": [
         { "id": "notime", "label": "No time", "adjust": { "habits": [{ "id": "people", "label": "A short call or message" }] } },
@@ -104,6 +116,7 @@
     {
       "id": "cycle",
       "label": "Feeling in tune with my cycle",
+      "archetype": { "name": "The Moon Keeper", "line": "You're learning your own rhythm, phase by phase." },
       "sets": { "bodyNotes": ["Cramps", "Bloating"], "cycle": true },
       "gets": [
         { "id": "pain", "label": "Pain", "adjust": { "bodyNotes": ["Back pain"] } },
@@ -115,6 +128,7 @@
     {
       "id": "know",
       "label": "Knowing myself better",
+      "archetype": { "name": "The Seeker", "line": "You're turning toward yourself with curiosity." },
       "sets": { "allWeekly": true },
       "gets": [
         { "id": "notime", "label": "No time to reflect", "adjust": { "questions": [{ "id": "clear", "text": "What became clear?", "when": "evening" }] } },

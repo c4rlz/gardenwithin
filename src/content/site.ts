@@ -12,6 +12,14 @@ export const site = {
   landAcknowledgement:
     'I respectfully acknowledge that I live, write and work on the Unceded Traditional Territory of the K’ómoks First Nation, the traditional keepers of this land.',
 
+  // The Garden Within app. Its address moves to https://app.gardenwithin.ca with app ticket 06.
+  app: {
+    url: 'https://garden-within.ewasiuk-carly.workers.dev',
+    // How the quiz at /tools/priorities ends. Off while the app is by invitation: the early access
+    // sign-up. On: "Open my garden", with her answers in the link.
+    open: false,
+  },
+
   nav: [
     { href: '/', label: 'Home' },
     { href: '/blog', label: 'Field Notes' },
@@ -110,6 +118,54 @@ export const site = {
       thanks: {
         title: 'Thank you ♡',
         body: 'You’re on the list. I’ll email you when there’s a spot.',
+      },
+    },
+    // The quiz at /tools/priorities. Its intro, choices and writing levels come from the app's quiz file
+    // (src/content/app-quiz.json); these are the words around them.
+    quiz: {
+      // The link to it in the app card above.
+      link: 'Find what you want more of',
+      // The page's tab title and its description in search results.
+      title: 'Find your priorities',
+      lede: 'A short quiz to find what you want more of. Your answers set up your garden in the Garden Within app.',
+      privacy: 'Your answers stay in your browser, unless you ask for an invitation.',
+      // Shown only when JavaScript is off.
+      worksheet: 'This page works as a worksheet. Note your answers as you go. The app asks these questions too.',
+      wants: {
+        number: 'One',
+        title: 'What do you want more of?',
+        note: 'Pick up to three. Your garden grows from these.',
+        full: 'Three picked. Tap one again to swap it out.',
+      },
+      gets: {
+        number: 'Two',
+        title: 'What gets in the way?',
+        note: 'Pick any that fit. Or none.',
+        empty: 'Pick something above, and what gets in the way shows here.',
+      },
+      write: {
+        number: 'Three',
+        title: 'How much do you want to write each day?',
+        // The line under each writing level, by its id in the quiz file.
+        hints: {
+          taps: 'Energy, stress and mood, plus body notes. No writing.',
+          one: 'The taps, plus one question each morning.',
+          few: 'Up to four, morning and evening.',
+        },
+      },
+      garden: {
+        label: 'Your garden',
+        // Before she picks anything.
+        empty: 'Pick what you want more of, and your garden takes shape here.',
+        // In place of her summary when JavaScript is off.
+        worksheet: 'The app plants your garden from these answers.',
+        plantedLabel: 'What’s planted',
+        cycle: { name: 'Your cycle', note: 'The app asks about it next.' },
+        weekly: { name: 'Each week', note: 'The full look-back and look-ahead.' },
+        button: 'Open my garden',
+        openNote: 'Your answers travel in the link to the app. This site keeps nothing.',
+        // While the app is invitation only: above the early access sign-up.
+        closedNote: 'Your garden is ready to plant. Leave your email, and I’ll send your invitation with these answers.',
       },
     },
     shelfHeading: {
