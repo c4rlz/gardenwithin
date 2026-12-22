@@ -199,11 +199,36 @@ export const site = {
   // New page for launch. [Bracketed] text is placeholder for Carly to replace.
   workWithMe: {
     title: 'Work with me',
-    lede: 'For women ready to trust their own wisdom and build a life that feels like theirs.',
-    body: [
-      'Each session starts by slowing down and noticing what’s alive in you. Then we untangle what you’re carrying. What’s truly yours, and what were you handed? Together we find one small, doable step for the season you’re in. Between sessions, you’ll have simple practices shaped around you and your cycle. No giant plan to reinvent your life. Just steady tending, one step at a time.',
-      'This is for you if you’ve always felt you had to hide parts of yourself to be taken seriously. If you’ve spent years being who everyone needed. If you’ve read every book and still feel the answers are out there somewhere. If you’re a dreamer who struggles to bring ideas down to Earth. Or if a layoff, burnout or big change has cracked things open. And now you’re finally ready to take your power back.',
-      'This isn’t therapy or medical care, and it isn’t a productivity program. If you’re looking for a quick fix or someone to keep you hustling, I’m probably not your person.',
+    lede: 'What if the visions you carry are there because you’re meant to bring them to life?',
+    // Short sections under the lede, each with its own heading. Every second one sits on the soft pink band.
+    sections: [
+      {
+        heading: 'My vision',
+        body: [
+          'I believe every woman carries a deep inner knowing. Most of us were taught to quiet it. We learned to be good, agreeable and a little smaller than we really are, and to look outside ourselves for the answers. My vision is a world where women stop shrinking. Where we honour our cycles, trust what we already know, and build lives that feel like ours, not the ones we were handed.',
+        ],
+      },
+      {
+        heading: 'Stronger together',
+        body: [
+          'None of us is meant to do this alone. For most of history, women gathered. We shared our stories, held each other through the hard seasons, and celebrated the bright ones. I want to bring that back. When women come together and are truly seen, we remember our strength in each other. Your wisdom helps me trust mine, and mine helps you trust yours. And together, we build a future that’s more aligned with the vision we each carry inside.',
+        ],
+      },
+      {
+        heading: 'How we work',
+        body: [
+          'This is the work I want to do with you, one-to-one and in circle. Together we come back to your power. We clear away what isn’t yours, listen for what your wisdom is asking for, and give your dreams room to grow. Not all at once, and not by forcing it. Season by season, one small, doable step at a time.',
+          'Everyone is different, so I don’t follow a set formula. We start by talking about where you are and what you’d like to work on. From there, I tailor each session to you. That might be Reiki, some coaching, or working through a worksheet together, and often it’s a mix. I adjust as we go, based on what’s helping.',
+          'I’m still shaping the details of my offerings, so the best place to start is a free 15-minute call. We’ll talk about what you’re looking for and whether working together feels right.',
+        ],
+      },
+      {
+        heading: 'Is this for you?',
+        body: [
+          'This is for you if you’ve hidden parts of yourself to be taken seriously, or spent years being who everyone needed. It’s for the dreamer who struggles to bring ideas down to Earth. And it’s for anyone whom a layoff, burnout or big change has cracked open, and who is ready to take her power back.',
+          'This isn’t therapy or medical care, and it isn’t a productivity program. If you’re looking for a quick fix or someone to keep you hustling, I’m probably not your person.',
+        ],
+      },
     ],
     // What I offer, shown as cards with illustrated icons. `soon` shows "Coming soon" and links to Contact.
     offerings: {
