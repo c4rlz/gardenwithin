@@ -27,6 +27,21 @@ function addDays(date: LocalDate, days: number): LocalDate {
   return new Date(Date.parse(date) + days * DAY_MS).toISOString().slice(0, 10);
 }
 
+/** Each local day from `start` through `until` when the moon is exactly at `angle` from the sun (0 new, 180 full), with its sign at that moment. */
+function exactMoons(angle: number, start: LocalDate, until: LocalDate, timeZone: string): { date: LocalDate; sign: number }[] {
+  const out: { date: LocalDate; sign: number }[] = [];
+  for (let t = new Date(Date.parse(start) - DAY_MS); ; ) {
+    const hit = Astronomy.SearchMoonPhase(angle, t, 40);
+    if (!hit) break;
+    const local = localDateIn(hit.date, timeZone);
+    if (local > until) break;
+    const lon = Astronomy.EclipticGeoMoon(hit.date).lon;
+    if (local >= start && !out.some((o) => o.date === local)) out.push({ date: local, sign: Math.floor((((lon % 360) + 360) % 360) / 30) });
+    t = new Date(hit.date.getTime() + DAY_MS);
+  }
+  return out;
+}
+
 /** Today's date in `timeZone`. */
 export function todayIn(timeZone: string, now = new Date()): LocalDate {
   return localDateIn(now, timeZone);
@@ -45,16 +60,14 @@ export function buildSkyTable(start: LocalDate, timeZone = 'America/Vancouver'):
   }
 
   const newMoons = newMoonsBetween(start, until, timeZone).filter((date) => date >= start);
+  const full = exactMoons(180, start, until, timeZone);
+  const fullMoons = full.map((f) => f.date);
 
-  // Full moons, found the way newMoonsBetween finds new moons.
-  const fullMoons: LocalDate[] = [];
-  for (let t = new Date(Date.parse(start) - DAY_MS); ; ) {
-    const hit = Astronomy.SearchMoonPhase(180, t, 40);
-    if (!hit) break;
-    const local = localDateIn(hit.date, timeZone);
-    if (local > until) break;
-    if (local >= start && !fullMoons.includes(local)) fullMoons.push(local);
-    t = new Date(hit.date.getTime() + DAY_MS);
+  // On a full or new moon day, the moon's sign is the one it's in when it's exactly full or new,
+  // not at noon: the moon can change sign between the two.
+  for (const hit of [...full, ...exactMoons(0, start, until, timeZone)]) {
+    const day = moon[Math.round((Date.parse(hit.date) - Date.parse(start)) / DAY_MS)];
+    if (day) day[1] = hit.sign;
   }
 
   // Sun sign changes, from a little over a month early so the first day has a sign.
