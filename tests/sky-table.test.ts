@@ -23,6 +23,15 @@ describe('the moon card', () => {
     expect(skyLines(lookupSky(table, '2026-12-23')!).moon.line).toBe('Full moon today.');
     expect(skyLines(lookupSky(table, '2026-12-22')!).moon.line).toBe('Full moon tomorrow.');
   });
+
+  test('a full moon takes its sign from the moment it is full, not from noon', () => {
+    // Full at 6:28 PM on Dec 23, 2026, at 2° Cancer. At noon the moon was still at 28° Gemini.
+    expect(skyLines(lookupSky(table, '2026-12-23')!).moon.title).toBe('Full moon in Cancer');
+  });
+
+  test('other days still take their sign from noon', () => {
+    expect(skyLines(lookupSky(table, '2026-12-22')!).moon.title).toBe('Waxing gibbous in Gemini');
+  });
 });
 
 describe('the astrological year card', () => {
