@@ -4,7 +4,7 @@ date: 2026-12-31
 description: >-
   A look back at 2026: gym class, cyclical living, sisterhood, and how much can
   grow from one small moment of courage.
-cover: ../../assets/blog/sunlit.jpg
+cover: ../../assets/blog/reflecting-on-2026.jpg
 question: What is your dream for the year ahead?
 bucket: Cycles & nature
 draft: false
