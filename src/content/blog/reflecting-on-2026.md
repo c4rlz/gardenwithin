@@ -95,4 +95,4 @@ What did you say yes to this year, and where did it lead?
 What did your body ask you for?  
 What is your dream for the year ahead?
 
-Happy New Year, whichever one you celebrate.
+Happy New Year! May all your dreams come true.
